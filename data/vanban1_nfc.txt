@@ -1,0 +1,6 @@
+Đại học Kiến trúc Đà Nẵng là một trung tâm đào tạo kỹ sư công nghệ thông tin chất lượng cao tại miền Trung.
+Chương trình học phần Lập trình Java nâng cao (AJP201) giúp sinh viên làm chủ kỹ thuật đa luồng, socket mạng và lập trình hàm với Streams API.
+Trong giai đoạn đại dịch COVID-19 và thời kỳ chuyển đổi số 4.0, công nghệ phần mềm đã thay đổi hoàn toàn cách chúng ta học tập và làm việc!
+Các công nghệ hiện đại như trí tuệ nhân tạo AI-driven và xử lý dữ liệu lớn đang phát triển rất nhanh chóng.
+Sinh viên có hào hứng với đề tài phân tích văn bản tiếng Việt qua mạng TCP không?
+Chắc chắn đề tài này sẽ mang lại nhiều kiến thức thực tế và kỹ năng giải quyết vấn đề xuất sắc.

@@ -1,0 +1,5 @@
+Đại học Kiến trúc Đà Nẵng đào tạo cử nhân và kỹ sư công nghệ chất lượng cao.
+Học phần AJP201 nâng cao năng lực lập trình hướng đối tượng, xử lý đa luồng và mạng TCP.
+Đại dịch COVID-19 thúc đẩy mạnh mẽ chuyển đổi số trong giáo dục đại học.
+Trí tuệ nhân tạo và xử lý ngôn ngữ tự nhiên tiếng Việt đang mở ra nhiều cơ hội việc làm mới.
+Sinh viên cần nỗ lực rèn luyện tư duy thuật toán và kỹ năng lập trình hệ thống.

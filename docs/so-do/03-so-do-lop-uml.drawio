@@ -1,0 +1,84 @@
+<mxfile host="Antigravity" modified="2026-11-19T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="diag_uml_class" name="SoDoLopUML">
+    <mxGraphModel dx="1450" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="950">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- ROW 1 -->
+        <mxCell id="c_srv" value="AnalysisServer&#xa;--&#xa;- port: int&#xa;- clientPool: ExecutorService&#xa;--&#xa;+ start(): void&#xa;+ stop(): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_hdl" value="ClientHandler&#xa;--&#xa;- socket: Socket&#xa;- textAnalyzer: TextAnalyzer&#xa;--&#xa;+ run(): void&#xa;- processCommand(cmd: String): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="310" y="40" width="260" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_cmd" value="&amp;laquo;enumeration&amp;raquo;&#xa;ClientCommand&#xa;--&#xa;PHAN_TICH&#xa;SO_SANH&#xa;BENCHMARK&#xa;THOAT&#xa;--&#xa;+ fromString(s: String): ClientCommand" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="220" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_par" value="ParallelBatchAnalyzer (F08)&#xa;--&#xa;- pool: ExecutorService&#xa;--&#xa;+ countMultipleFiles(files): Map&#xa;+ runBenchmark(files): BenchmarkResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="850" y="40" width="260" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_bm" value="&amp;laquo;record&amp;raquo; (F09)&#xa;BenchmarkResult&#xa;--&#xa;+ seqTimeMs: long&#xa;+ parTimeMs: long&#xa;+ speedup: double&#xa;--&#xa;+ isParallelFaster(): boolean" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="40" width="260" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ROW 2 -->
+        <mxCell id="c_ana" value="TextAnalyzer (Facade)&#xa;--&#xa;- wordService: WordFrequencyService&#xa;- sentenceService: SentenceAnalyzerService&#xa;- compareService: FileComparisonService&#xa;- bigramService: BigramService&#xa;--&#xa;+ analyze(path: Path, topN: int): FileStat&#xa;+ compare(p1: Path, p2: Path): ComparisonResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="300" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_wf" value="WordFrequencyService (F04, F05)&#xa;--&#xa;- stopFilter: StopWordFilter&#xa;--&#xa;+ countWords(lines): Map&lt;String,Integer&gt;&#xa;+ getTopN(counts, n): List&lt;WordStat&gt;&#xa;+ sortAlphabetical(counts): TreeMap" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="370" y="220" width="270" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sf" value="SentenceAnalyzerService (F06)&#xa;--&#xa;- sentenceRegex: Pattern&#xa;--&#xa;+ analyze(lines): SentenceStat&#xa;- calcAverage(IntStream): double" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="670" y="220" width="240" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_comp" value="FileComparisonService (F11)&#xa;--&#xa;--&#xa;+ compare(m1, m2): ComparisonResult&#xa;+ getCommon(s1, s2): Set&lt;String&gt;&#xa;+ getUnique(s1, s2): Set&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="930" y="220" width="240" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_bigr" value="BigramService (F16*)&#xa;--&#xa;- counts: Map&lt;String,Integer&gt;&#xa;--&#xa;+ extractBigrams(words): Map&#xa;+ getTopBigrams(n): List" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="220" width="220" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- ROW 3 -->
+        <mxCell id="c_stop" value="StopWordFilter (F15*)&#xa;--&#xa;- stopWords: Set&lt;String&gt;&#xa;--&#xa;+ loadFromFile(path: Path): void&#xa;+ isStopWord(w: String): boolean&#xa;+ filter(Stream): Stream&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="250" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_ws" value="&amp;laquo;record&amp;raquo;&#xa;WordStat&#xa;--&#xa;+ word: String&#xa;+ count: int" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="420" width="210" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_ss" value="&amp;laquo;record&amp;raquo; (F06)&#xa;SentenceStat&#xa;--&#xa;+ sentenceCount: int&#xa;+ averageLength: double" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="420" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_fs" value="&amp;laquo;record&amp;raquo; (DTO)&#xa;FileStat&#xa;--&#xa;+ fileName: String&#xa;+ totalWords: int&#xa;+ topWords: List&lt;WordStat&gt;&#xa;+ sentenceStat: SentenceStat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="420" width="270" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_comp" value="&amp;laquo;record&amp;raquo; (F11)&#xa;ComparisonResult&#xa;--&#xa;+ commonWords: Set&lt;String&gt;&#xa;+ uniqueWordsFile1: Set&lt;String&gt;&#xa;+ uniqueWordsFile2: Set&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="420" width="280" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- ROW 4 -->
+        <mxCell id="ex_cmd" value="&amp;laquo;exception&amp;raquo; (Ch6)&#xa;InvalidCommandException&#xa;--&#xa;- rawCommand: String&#xa;--&#xa;+ InvalidCommandException(msg)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="250" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex_fil" value="&amp;laquo;exception&amp;raquo; (Ch6)&#xa;FileProcessingException&#xa;--&#xa;- filePath: Path&#xa;--&#xa;+ FileProcessingException(msg, cause)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="320" y="600" width="280" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_csv" value="CsvExporter (F12)&#xa;--&#xa;- DELIMITER: String&#xa;--&#xa;+ exportToFile(stat, path): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="630" y="600" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_pers" value="StatePersistenceService (F13)&#xa;--&#xa;- storagePath: Path&#xa;--&#xa;+ saveState(data, path): void&#xa;+ loadState(path): Object" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="900" y="600" width="280" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e_sh" edge="1" source="c_srv" target="c_hdl" parent="1" style="strokeWidth=2;endArrow=diamond;startArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ha" edge="1" source="c_hdl" target="c_ana" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_aw" edge="1" source="c_ana" target="c_wf" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_as" edge="1" source="c_ana" target="c_sf" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ac" edge="1" source="c_ana" target="c_comp" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ab" edge="1" source="c_ana" target="c_bigr" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ws" edge="1" source="c_wf" target="c_stop" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_af" edge="1" source="c_ana" target="r_fs" parent="1" style="strokeWidth=2;endArrow=open;dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,3 @@
+Chương trình đào tạo công nghệ thông tin tại Đà Nẵng tập trung vào kỹ năng thực hành và dự án thực tế.
+Lập trình mạng TCP đa luồng kết hợp với xử lý dữ liệu Streams là kỹ năng cốt lõi của kỹ sư phần mềm.
+Trí tuệ nhân tạo và phân tích văn bản tiếng Việt giúp tự động hóa quy trình nghiệp vụ trong doanh nghiệp số.

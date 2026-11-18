@@ -1,0 +1,51 @@
+<mxfile host="Antigravity" modified="2026-11-19T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="diag_seq" name="SoDoTuanTu">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- Lifelines -->
+        <mxCell id="ll_cli" value="Client" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="100" y="60" width="100" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="ll_hdl" value="ClientHandler" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="320" y="60" width="120" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="ll_par" value="ProtocolParser" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="540" y="60" width="120" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="ll_ana" value="TextAnalyzer" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="780" y="60" width="120" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="ll_wf" value="WordFrequencyService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="60" width="150" height="760" as="geometry"/>
+        </mxCell>
+        <!-- Sequence Calls -->
+        <mxCell id="s1" value="1. &quot;PHAN_TICH data.txt 10&quot;" edge="1" source="ll_cli" target="ll_hdl" parent="1" style="strokeWidth=2;strokeColor=#0284C7;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="140" as="sourcePoint"/><mxPoint y="140" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s2" value="2. parse(line)" edge="1" source="ll_hdl" target="ll_par" parent="1" style="strokeWidth=2;strokeColor=#0284C7;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="190" as="sourcePoint"/><mxPoint y="190" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s3" value="3. ParsedCommand" edge="1" source="ll_par" target="ll_hdl" parent="1" style="strokeWidth=2;strokeColor=#16A34A;dashed=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="240" as="sourcePoint"/><mxPoint y="240" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s4" value="4. analyze(path, 10)" edge="1" source="ll_hdl" target="ll_ana" parent="1" style="strokeWidth=2;strokeColor=#0284C7;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="290" as="sourcePoint"/><mxPoint y="290" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s5" value="5. countWords(Stream)" edge="1" source="ll_ana" target="ll_wf" parent="1" style="strokeWidth=2;strokeColor=#0284C7;endArrow=classic;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="360" as="sourcePoint"/><mxPoint y="360" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s6" value="6. Map&lt;String,Integer&gt;" edge="1" source="ll_wf" target="ll_ana" parent="1" style="strokeWidth=2;strokeColor=#16A34A;dashed=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="430" as="sourcePoint"/><mxPoint y="430" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s7" value="7. FileStat result" edge="1" source="ll_ana" target="ll_hdl" parent="1" style="strokeWidth=2;strokeColor=#16A34A;dashed=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="500" as="sourcePoint"/><mxPoint y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="s8" value="8. Bảng thống kê (UTF-8)" edge="1" source="ll_hdl" target="ll_cli" parent="1" style="strokeWidth=2;strokeColor=#16A34A;dashed=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/><mxPoint y="570" as="sourcePoint"/><mxPoint y="570" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
