@@ -2,11 +2,9 @@ package vn.edu.dau.ajp201.de07.nghiepvu;
 
 import vn.edu.dau.ajp201.de07.model.WordStat;
 
+import java.text.Collator;
 import java.text.Normalizer;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Stream;
 
 /**
@@ -15,6 +13,7 @@ import java.util.stream.Stream;
  */
 public class WordFrequencyService {
     private final StopWordFilter stopWordFilter;
+    private static final Locale VIETNAMESE_LOCALE = Locale.of("vi", "VN");
 
     public WordFrequencyService() {
         this(null);
@@ -49,15 +48,50 @@ public class WordFrequencyService {
 
     /**
      * Trích xuất top-N từ xuất hiện nhiều nhất bằng Streams sorted và limit.
+     * Thứ tự chính giảm dần theo tần suất (count). Nếu cùng tần suất (tie-breaker),
+     * sắp xếp phụ theo bảng chữ cái tiếng Việt A-Z.
+     *
+     * @param counts Map chứa tần suất từ
+     * @param n Số lượng từ nhiều nhất cần lấy
+     * @return Danh sách WordStat của top-N từ (rỗng nếu counts rỗng/null hoặc n <= 0)
      */
     public List<WordStat> getTopN(Map<String, Integer> counts, int n) {
-        throw new UnsupportedOperationException("Chưa triển khai");
+        if (counts == null || counts.isEmpty() || n <= 0) {
+            return Collections.emptyList();
+        }
+
+        Collator collator = Collator.getInstance(VIETNAMESE_LOCALE);
+        Comparator<Map.Entry<String, Integer>> comparator =
+                Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
+                        .thenComparing(Map.Entry::getKey, collator);
+
+        return counts.entrySet().stream()
+                .filter(entry -> entry.getKey() != null && entry.getValue() != null)
+                .sorted(comparator)
+                .limit(n)
+                .map(entry -> new WordStat(entry.getKey(), entry.getValue()))
+                .toList();
     }
 
     /**
      * Sắp xếp bảng tần suất từ theo thứ tự bảng chữ cái bằng TreeMap.
+     * Sử dụng Collator theo Locale tiếng Việt để đảm bảo thứ tự A-Z chính xác.
+     *
+     * @param counts Map chứa tần suất từ
+     * @return TreeMap với các khóa được sắp xếp theo thứ tự bảng chữ cái tiếng Việt
      */
     public Map<String, Integer> sortAlphabetical(Map<String, Integer> counts) {
-        throw new UnsupportedOperationException("Chưa triển khai");
+        Collator collator = Collator.getInstance(VIETNAMESE_LOCALE);
+        Map<String, Integer> sortedMap = new TreeMap<>(collator);
+
+        if (counts != null) {
+            counts.forEach((word, count) -> {
+                if (word != null && count != null) {
+                    sortedMap.put(word, count);
+                }
+            });
+        }
+
+        return sortedMap;
     }
 }
