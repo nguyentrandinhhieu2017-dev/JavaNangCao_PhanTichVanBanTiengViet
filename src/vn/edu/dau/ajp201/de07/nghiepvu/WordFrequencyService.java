@@ -2,8 +2,11 @@ package vn.edu.dau.ajp201.de07.nghiepvu;
 
 import vn.edu.dau.ajp201.de07.model.WordStat;
 
+import java.text.Normalizer;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
@@ -23,9 +26,25 @@ public class WordFrequencyService {
 
     /**
      * Đếm tần suất từ xuất hiện trong luồng từ bằng HashMap.merge.
+     * Tự động chuẩn hóa chữ thường, chuẩn hóa Unicode NFC và bỏ qua các phần tử null/rỗng.
+     *
+     * @param words Luồng các từ cần thống kê
+     * @return Map chứa tần suất xuất hiện của từng từ (khóa là từ viết thường chuẩn NFC)
      */
     public Map<String, Integer> countWords(Stream<String> words) {
-        throw new UnsupportedOperationException("Chưa triển khai");
+        if (words == null) {
+            return new HashMap<>();
+        }
+
+        Map<String, Integer> frequencyMap = new HashMap<>();
+        words.filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(word -> !word.isEmpty())
+                .map(word -> Normalizer.normalize(word, Normalizer.Form.NFC))
+                .map(String::toLowerCase)
+                .forEach(word -> frequencyMap.merge(word, 1, Integer::sum));
+
+        return frequencyMap;
     }
 
     /**
