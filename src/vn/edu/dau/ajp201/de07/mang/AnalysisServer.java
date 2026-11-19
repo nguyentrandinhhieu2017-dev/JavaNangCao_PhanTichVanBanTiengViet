@@ -139,7 +139,7 @@ public class AnalysisServer {
     }
 
     public static void main(String[] args) {
-        int port = 8888;
+        int port = 9999;
         int poolSize = 10;
         if (args.length > 0) {
             try {
