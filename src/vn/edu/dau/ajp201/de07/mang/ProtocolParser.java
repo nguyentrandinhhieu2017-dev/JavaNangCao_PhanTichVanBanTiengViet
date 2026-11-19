@@ -1,6 +1,7 @@
 package vn.edu.dau.ajp201.de07.mang;
 
 import vn.edu.dau.ajp201.de07.dongthoi.ParallelBatchAnalyzer;
+import vn.edu.dau.ajp201.de07.model.BenchmarkResult;
 import vn.edu.dau.ajp201.de07.model.ClientCommand;
 import vn.edu.dau.ajp201.de07.model.FileStat;
 import vn.edu.dau.ajp201.de07.model.WordStat;
@@ -11,6 +12,7 @@ import vn.edu.dau.ajp201.de07.ngoaile.InvalidCommandException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -49,9 +51,7 @@ public class ProtocolParser {
             case SO_SANH -> """
                     [THÔNG BÁO] Chức năng so sánh hai tệp (F11) đang được phát triển / chưa hoàn thiện.
                     """.stripIndent();
-            case BENCHMARK -> """
-                    [THÔNG BÁO] Chức năng đo hiệu năng song song vs tuần tự (F09) đang được phát triển / chưa hoàn thiện.
-                    """.stripIndent();
+            case BENCHMARK -> handleBenchmark(tokens, rawCommand, analyzer, batchAnalyzer);
             case THOAT -> DISCONNECT_SIGNAL + ": Đã ngắt kết nối.";
         };
     }
@@ -167,6 +167,72 @@ public class ProtocolParser {
             }
         }
         sb.append("======================================================================\n");
+        return sb.toString();
+    }
+
+    private String handleBenchmark(List<String> tokens, String rawCommand,
+                                   TextAnalyzer analyzer, ParallelBatchAnalyzer batchAnalyzer)
+            throws InvalidCommandException {
+        if (tokens.size() < 2) {
+            throw new InvalidCommandException(
+                    "Lệnh BENCHMARK yêu cầu ít nhất một đường dẫn tệp: BENCHMARK <tệp_1> [tệp_2] ...", rawCommand);
+        }
+
+        List<Path> filePaths = new ArrayList<>();
+        for (int i = 1; i < tokens.size(); i++) {
+            String token = tokens.get(i).trim();
+            if (!token.isEmpty()) {
+                filePaths.add(Path.of(token));
+            }
+        }
+
+        if (filePaths.isEmpty()) {
+            throw new InvalidCommandException("Lệnh BENCHMARK yêu cầu ít nhất một đường dẫn tệp", rawCommand);
+        }
+
+        boolean closeAfterUse = false;
+        ParallelBatchAnalyzer analyzerToUse = batchAnalyzer;
+        if (analyzerToUse == null) {
+            TextAnalyzer textAnalyzer = (analyzer != null) ? analyzer : new TextAnalyzer();
+            analyzerToUse = new ParallelBatchAnalyzer(
+                    Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors())),
+                    textAnalyzer);
+            closeAfterUse = true;
+        }
+
+        try {
+            BenchmarkResult result = analyzerToUse.runBenchmark(filePaths);
+            return formatBenchmarkResult(result, filePaths.size());
+        } catch (FileProcessingException e) {
+            return "[LỖI] " + e.getMessage();
+        } finally {
+            if (closeAfterUse) {
+                analyzerToUse.shutdown();
+            }
+        }
+    }
+
+    private String formatBenchmarkResult(BenchmarkResult result, int fileCount) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("""
+                ======================================================================
+                BẢNG SO SÁNH HIỆU NĂNG (BENCHMARK)
+                ======================================================================
+                Số lượng tệp xử lý  : %d
+                Thời gian tuần tự   : %d ms
+                Thời gian song song : %d ms
+                Hệ số tăng tốc      : %.2fx
+                Đánh giá            : %s
+                ======================================================================
+                """,
+                fileCount,
+                result.seqTimeMs(),
+                result.parTimeMs(),
+                result.speedup(),
+                result.isParallelFaster()
+                        ? "Xử lý song song nhanh hơn tuần tự"
+                        : "Xử lý tuần tự nhanh hơn hoặc tương đương (tệp nhỏ)")
+        );
         return sb.toString();
     }
 }

@@ -227,14 +227,14 @@ public class ProtocolParserTest {
     }
 
     @Test
-    @DisplayName("F14-15: processCommand BENCHMARK nhận diện đúng ClientCommand.BENCHMARK và thông báo chưa cài đặt")
+    @DisplayName("F14-15: processCommand BENCHMARK nhận diện đúng ClientCommand.BENCHMARK và trả về kết quả đo hiệu năng")
     void testProcessCommand_benchmark_returnsNotImplementedNotice() throws InvalidCommandException {
-        String response = parser.processCommand("BENCHMARK file1.txt file2.txt", analyzer, null);
+        String response = parser.processCommand("BENCHMARK data/vanban1_nfc.txt data/vanban2_nfd.txt", analyzer, null);
         assertNotNull(response);
-        assertTrue(response.contains("BENCHMARK") || response.contains("benchmark") || response.contains("F09"),
-                "Phải nhận diện lệnh BENCHMARK và thông báo trạng thái chức năng F09");
+        assertTrue(response.contains("BENCHMARK") || response.contains("HIỆU NĂNG"),
+                "Phải nhận diện lệnh BENCHMARK và trả về kết quả so sánh hiệu năng");
 
-        String responseLower = parser.processCommand("benchmark", analyzer, null);
-        assertNotNull(responseLower);
+        // Khi thiếu tham số đường dẫn tệp, phải ném InvalidCommandException
+        assertThrows(InvalidCommandException.class, () -> parser.processCommand("benchmark", analyzer, null));
     }
 }
