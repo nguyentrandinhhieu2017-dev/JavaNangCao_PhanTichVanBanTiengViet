@@ -215,15 +215,58 @@ public class ProtocolParserTest {
     }
 
     @Test
-    @DisplayName("F14-14: processCommand SO_SANH nhận diện đúng ClientCommand.SO_SANH và thông báo chưa cài đặt")
-    void testProcessCommand_soSanh_returnsNotImplementedNotice() throws InvalidCommandException {
-        String response = parser.processCommand("SO_SANH file1.txt file2.txt", analyzer, null);
-        assertNotNull(response);
-        assertTrue(response.contains("SO_SANH") || response.contains("so sánh") || response.contains("F11"),
-                "Phải nhận diện lệnh SO_SANH và thông báo trạng thái chức năng F11");
+    @DisplayName("F14-14a: processCommand SO_SANH thiếu tham số (0 hoặc 1 đường dẫn) phải ném InvalidCommandException")
+    void testProcessCommand_soSanh_missingArguments_throwsInvalidCommandException() {
+        assertThrows(InvalidCommandException.class, () -> parser.processCommand("SO_SANH", analyzer, null),
+                "SO_SANH không có tham số phải ném InvalidCommandException");
+        assertThrows(InvalidCommandException.class, () -> parser.processCommand("  so_sanh  ", analyzer, null),
+                "so_sanh viết thường không có tham số phải ném InvalidCommandException");
+        assertThrows(InvalidCommandException.class, () -> parser.processCommand("SO_SANH file1.txt", analyzer, null),
+                "SO_SANH chỉ có 1 tham số phải ném InvalidCommandException");
+    }
 
-        String responseLower = parser.processCommand("so_sanh", analyzer, null);
-        assertNotNull(responseLower);
+    @Test
+    @DisplayName("F14-14b: processCommand SO_SANH với tệp không tồn tại trả về thông báo lỗi rõ ràng")
+    void testProcessCommand_soSanh_fileNotFound_returnsErrorMessage() throws InvalidCommandException {
+        String response = parser.processCommand("SO_SANH file_khong_ton_tai_1.txt file_khong_ton_tai_2.txt", analyzer, null);
+        assertNotNull(response);
+        assertTrue(response.contains("[LỖI]") || response.contains("không tồn tại"),
+                "Phản hồi khi tệp không tồn tại phải chứa thông báo lỗi rõ ràng");
+    }
+
+    @Test
+    @DisplayName("F14-14c: processCommand SO_SANH với hai tệp hợp lệ trả về bảng so sánh chi tiết")
+    void testProcessCommand_soSanh_validFiles_returnsComparisonTable() throws InvalidCommandException {
+        String command = "SO_SANH data/vanban1_nfc.txt data/vanban2_nfd.txt";
+        String response = parser.processCommand(command, analyzer, null);
+
+        assertNotNull(response, "Phản hồi không được null");
+        assertTrue(response.contains("SO SÁNH") || response.contains("BẢNG SO SÁNH"),
+                "Phản hồi phải chứa tiêu đề bảng so sánh");
+        assertTrue(response.contains("vanban1_nfc.txt"), "Phải chứa tên tệp 1");
+        assertTrue(response.contains("vanban2_nfd.txt"), "Phải chứa tên tệp 2");
+        assertTrue(response.contains("chung") || response.contains("Chung"), "Phải có mục từ chung");
+        assertTrue(response.contains("riêng") || response.contains("Riêng"), "Phải có mục từ riêng");
+        assertTrue(response.contains("tương đồng") || response.contains("Tương đồng") || response.contains("Jaccard"),
+                "Phải hiển thị tỉ lệ tương đồng");
+    }
+
+    @Test
+    @DisplayName("F14-14d: processCommand SO_SANH hỗ trợ đường dẫn có khoảng trắng được bọc trong dấu ngoặc kép")
+    void testProcessCommand_soSanh_quotedPathsWithSpaces(@TempDir Path tempDir) throws IOException, InvalidCommandException {
+        Path file1 = tempDir.resolve("tep mau mot.txt");
+        Path file2 = tempDir.resolve("tep mau hai.txt");
+
+        Files.writeString(file1, "Lập trình Java nâng cao kiến trúc hệ thống.", StandardCharsets.UTF_8);
+        Files.writeString(file2, "Lập trình hệ thống đa luồng mạng TCP.", StandardCharsets.UTF_8);
+
+        String command = String.format("SO_SANH \"%s\" \"%s\"", file1.toAbsolutePath(), file2.toAbsolutePath());
+        String response = parser.processCommand(command, analyzer, null);
+
+        assertNotNull(response);
+        assertTrue(response.contains("tep mau mot.txt"));
+        assertTrue(response.contains("tep mau hai.txt"));
+        assertTrue(response.contains("SO SÁNH") || response.contains("BẢNG SO SÁNH"));
     }
 
     @Test

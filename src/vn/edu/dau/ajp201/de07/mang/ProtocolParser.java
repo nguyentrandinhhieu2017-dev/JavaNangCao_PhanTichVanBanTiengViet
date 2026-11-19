@@ -3,6 +3,7 @@ package vn.edu.dau.ajp201.de07.mang;
 import vn.edu.dau.ajp201.de07.dongthoi.ParallelBatchAnalyzer;
 import vn.edu.dau.ajp201.de07.model.BenchmarkResult;
 import vn.edu.dau.ajp201.de07.model.ClientCommand;
+import vn.edu.dau.ajp201.de07.model.ComparisonResult;
 import vn.edu.dau.ajp201.de07.model.FileStat;
 import vn.edu.dau.ajp201.de07.model.WordStat;
 import vn.edu.dau.ajp201.de07.nghiepvu.TextAnalyzer;
@@ -48,9 +49,7 @@ public class ProtocolParser {
 
         return switch (command) {
             case PHAN_TICH -> handlePhanTich(tokens, rawCommand, analyzer);
-            case SO_SANH -> """
-                    [THÔNG BÁO] Chức năng so sánh hai tệp (F11) đang được phát triển / chưa hoàn thiện.
-                    """.stripIndent();
+            case SO_SANH -> handleSoSanh(tokens, rawCommand, analyzer);
             case BENCHMARK -> handleBenchmark(tokens, rawCommand, analyzer, batchAnalyzer);
             case THOAT -> DISCONNECT_SIGNAL + ": Đã ngắt kết nối.";
         };
@@ -166,6 +165,84 @@ public class ProtocolParser {
                 sb.append(String.format("%-6d | %-30s | %-10d\n", rank++, ws.word(), ws.count()));
             }
         }
+        sb.append("======================================================================\n");
+        return sb.toString();
+    }
+
+    private String handleSoSanh(List<String> tokens, String rawCommand, TextAnalyzer analyzer)
+            throws InvalidCommandException {
+        if (tokens.size() < 3) {
+            throw new InvalidCommandException(
+                    "Lệnh SO_SANH yêu cầu hai đường dẫn tệp: SO_SANH <tệp_1> <tệp_2>", rawCommand);
+        }
+
+        String pathStr1 = tokens.get(1).trim();
+        String pathStr2 = tokens.get(2).trim();
+
+        if (pathStr1.isEmpty() || pathStr2.isEmpty()) {
+            throw new InvalidCommandException("Đường dẫn tệp không được để trống", rawCommand);
+        }
+
+        TextAnalyzer analyzerToUse = (analyzer != null) ? analyzer : new TextAnalyzer();
+        try {
+            ComparisonResult result = analyzerToUse.compareFiles(Path.of(pathStr1), Path.of(pathStr2));
+            return formatComparisonResult(result, pathStr1, pathStr2);
+        } catch (FileProcessingException e) {
+            return "[LỖI] " + e.getMessage();
+        }
+    }
+
+    private String formatComparisonResult(ComparisonResult result, String file1, String file2) {
+        String fileName1 = Path.of(file1).getFileName() != null ? Path.of(file1).getFileName().toString() : file1;
+        String fileName2 = Path.of(file2).getFileName() != null ? Path.of(file2).getFileName().toString() : file2;
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("""
+                ======================================================================
+                BẢNG SO SÁNH TỪ VỰNG HAI TỆP VĂN BẢN
+                ======================================================================
+                Tệp 1               : %s
+                Tệp 2               : %s
+                Số từ chung         : %d từ
+                Số từ riêng tệp 1   : %d từ
+                Số từ riêng tệp 2   : %d từ
+                Tỉ lệ tương đồng    : %.2f%% (chỉ số Jaccard)
+                ----------------------------------------------------------------------
+                """,
+                fileName1,
+                fileName2,
+                result.commonWords().size(),
+                result.uniqueWordsFile1().size(),
+                result.uniqueWordsFile2().size(),
+                result.similarityRate() * 100.0
+        ));
+
+        // Mục từ chung
+        sb.append(String.format("TỪ CHUNG XUẤT HIỆN Ở CẢ HAI TỆP (%d từ):\n", result.commonWords().size()));
+        if (result.commonWords().isEmpty()) {
+            sb.append("  (Không có từ chung nào)\n");
+        } else {
+            sb.append("  ").append(String.join(", ", result.commonWords())).append("\n");
+        }
+
+        // Mục từ riêng tệp 1
+        sb.append("----------------------------------------------------------------------\n");
+        sb.append(String.format("TỪ RIÊNG CHỈ CÓ Ở TỆP 1: %s (%d từ):\n", fileName1, result.uniqueWordsFile1().size()));
+        if (result.uniqueWordsFile1().isEmpty()) {
+            sb.append("  (Không có từ riêng nào)\n");
+        } else {
+            sb.append("  ").append(String.join(", ", result.uniqueWordsFile1())).append("\n");
+        }
+
+        // Mục từ riêng tệp 2
+        sb.append("----------------------------------------------------------------------\n");
+        sb.append(String.format("TỪ RIÊNG CHỈ CÓ Ở TỆP 2: %s (%d từ):\n", fileName2, result.uniqueWordsFile2().size()));
+        if (result.uniqueWordsFile2().isEmpty()) {
+            sb.append("  (Không có từ riêng nào)\n");
+        } else {
+            sb.append("  ").append(String.join(", ", result.uniqueWordsFile2())).append("\n");
+        }
+
         sb.append("======================================================================\n");
         return sb.toString();
     }

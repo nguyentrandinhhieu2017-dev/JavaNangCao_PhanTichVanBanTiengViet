@@ -122,9 +122,51 @@ public class TextAnalyzer {
 
     /**
      * So sánh từ vựng giữa hai tệp văn bản.
+     * Trích xuất tập từ của từng tệp và sử dụng FileComparisonService để tìm từ chung và từ riêng.
+     *
+     * @param file1 Đường dẫn tệp 1
+     * @param file2 Đường dẫn tệp 2
+     * @return ComparisonResult chứa từ chung và từ riêng giữa hai tệp
+     * @throws FileProcessingException nếu đường dẫn null/rỗng hoặc tệp không tồn tại
      */
     public ComparisonResult compareFiles(Path file1, Path file2) throws FileProcessingException {
-        throw new UnsupportedOperationException("Chưa triển khai");
+        if (file1 == null || file1.toString().trim().isEmpty()) {
+            throw new FileProcessingException("Đường dẫn tệp 1 không được rỗng hoặc null", file1);
+        }
+        if (file2 == null || file2.toString().trim().isEmpty()) {
+            throw new FileProcessingException("Đường dẫn tệp 2 không được rỗng hoặc null", file2);
+        }
+        if (!Files.exists(file1) || !Files.isRegularFile(file1)) {
+            throw new FileProcessingException("Tệp không tồn tại hoặc không phải là tệp thông thường: " + file1, file1);
+        }
+        if (!Files.exists(file2) || !Files.isRegularFile(file2)) {
+            throw new FileProcessingException("Tệp không tồn tại hoặc không phải là tệp thông thường: " + file2, file2);
+        }
+
+        List<String> words1 = tokenizer.tokenizeFile(file1);
+        List<String> words2 = tokenizer.tokenizeFile(file2);
+
+        Map<String, Integer> counts1 = wordService.countWords(words1.stream());
+        Map<String, Integer> counts2 = wordService.countWords(words2.stream());
+
+        return compareService.compare(counts1, counts2);
+    }
+
+    /**
+     * Quá tải compare theo sơ đồ lớp UML.
+     */
+    public ComparisonResult compare(Path file1, Path file2) throws FileProcessingException {
+        return compareFiles(file1, file2);
+    }
+
+    /**
+     * Quá tải tiện ích so sánh từ đường dẫn dạng chuỗi.
+     */
+    public ComparisonResult compareFiles(String file1, String file2) throws FileProcessingException {
+        if (file1 == null || file1.trim().isEmpty() || file2 == null || file2.trim().isEmpty()) {
+            throw new FileProcessingException("Đường dẫn tệp không được rỗng hoặc null");
+        }
+        return compareFiles(Path.of(file1.trim()), Path.of(file2.trim()));
     }
 
     public TextTokenizer getTokenizer() {
