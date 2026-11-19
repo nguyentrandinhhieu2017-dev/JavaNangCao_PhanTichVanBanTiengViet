@@ -84,11 +84,7 @@ public class TextAnalyzer {
         // Xử lý từ dừng (F15*) nếu được kích hoạt và đã cài đặt
         Stream<String> wordStream = allWords.stream();
         if (useStopWords && stopWordFilter != null) {
-            try {
-                wordStream = stopWordFilter.filter(wordStream);
-            } catch (UnsupportedOperationException ignored) {
-                // Tạm thời bỏ qua nếu F15 chưa được cài đặt theo tài liệu đặc tả
-            }
+            wordStream = stopWordFilter.filter(wordStream);
         }
 
         // F04: Đếm tần suất từ bằng HashMap.merge
