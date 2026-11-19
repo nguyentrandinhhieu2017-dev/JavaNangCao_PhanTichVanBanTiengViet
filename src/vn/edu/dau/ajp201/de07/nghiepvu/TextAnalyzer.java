@@ -165,6 +165,35 @@ public class TextAnalyzer {
         return compareFiles(Path.of(file1.trim()), Path.of(file2.trim()));
     }
 
+    /**
+     * Trích xuất và thống kê top-N cặp từ liền nhau (bigram) từ một tệp văn bản.
+     * Phục vụ chức năng mở rộng: F16*.
+     *
+     * @param filePath Đường dẫn tệp văn bản
+     * @param topN Số lượng bigram nhiều nhất cần trích xuất (n > 0)
+     * @return Danh sách BigramStat theo thứ tự ưu tiên giảm dần
+     * @throws FileProcessingException nếu tệp không tồn tại hoặc lỗi đọc tệp
+     */
+    public List<vn.edu.dau.ajp201.de07.model.BigramStat> analyzeBigrams(Path filePath, int topN) throws FileProcessingException {
+        if (filePath == null || filePath.toString().trim().isEmpty()) {
+            throw new FileProcessingException("Đường dẫn tệp không được rỗng hoặc null", filePath);
+        }
+        if (!Files.exists(filePath) || !Files.isRegularFile(filePath)) {
+            throw new FileProcessingException("Tệp không tồn tại hoặc không phải là tệp thông thường: " + filePath, filePath);
+        }
+
+        List<String> words = tokenizer.tokenizeFile(filePath);
+        Map<String, Integer> bigrams = bigramService.extractBigrams(words);
+        return bigramService.getTopBigrams(bigrams, topN);
+    }
+
+    public List<vn.edu.dau.ajp201.de07.model.BigramStat> analyzeBigrams(String filePath, int topN) throws FileProcessingException {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new FileProcessingException("Đường dẫn tệp không được rỗng hoặc null");
+        }
+        return analyzeBigrams(Path.of(filePath.trim()), topN);
+    }
+
     public TextTokenizer getTokenizer() {
         return tokenizer;
     }
