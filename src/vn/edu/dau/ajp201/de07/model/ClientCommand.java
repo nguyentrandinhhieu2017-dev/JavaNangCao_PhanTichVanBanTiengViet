@@ -14,12 +14,21 @@ public enum ClientCommand {
 
     /**
      * Phân tích chuỗi lệnh thô từ client thành enum ClientCommand tương ứng.
+     * Hỗ trợ không phân biệt chữ hoa/chữ thường và loại bỏ khoảng trắng thừa.
      *
      * @param raw Tên lệnh dạng chuỗi
      * @return ClientCommand tương ứng
-     * @throws InvalidCommandException Nếu lệnh không hợp lệ
+     * @throws InvalidCommandException Nếu lệnh null, rỗng hoặc không hợp lệ
      */
     public static ClientCommand fromString(String raw) throws InvalidCommandException {
-        throw new UnsupportedOperationException("Chưa triển khai");
+        if (raw == null || raw.trim().isEmpty()) {
+            throw new InvalidCommandException("Tên lệnh không được để trống hoặc null", raw);
+        }
+        String normalized = raw.trim().toUpperCase();
+        try {
+            return ClientCommand.valueOf(normalized);
+        } catch (IllegalArgumentException e) {
+            throw new InvalidCommandException("Lệnh không hợp lệ hoặc không được hỗ trợ: " + raw.trim(), raw);
+        }
     }
 }
