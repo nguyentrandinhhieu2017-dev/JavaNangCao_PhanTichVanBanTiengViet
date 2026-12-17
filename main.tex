@@ -201,82 +201,82 @@ Chi tiết đặc tả, trường hợp biên, kỹ thuật Java áp dụng và 
 
 \textbf{F01} & Khởi động máy chủ TCP đa luồng & Mạng (Lõi) &
 Cổng âm/không hợp lệ, bể luồng $\le 0$, cổng đang bận (\texttt{BindException}). &
-\texttt{ServerSocket}, \texttt{ExecutorService}, \texttt{CountDownLatch} (\texttt{AnalysisServer}). \\
+\texttt{ServerSocket}, \texttt{ExecutorService}, \texttt{CountDownLatch} (\texttt{MayChuPhanTich}). \\
 \hline
 
 \textbf{F02} & Khách kết nối và gửi lệnh TCP & Mạng (Lõi) &
-Host không tồn tại, cổng đóng, gửi khi chưa kết nối, ngắt đột ngột. &
-\texttt{Socket}, \texttt{BufferedReader}, \texttt{PrintWriter}, \texttt{AutoCloseable} (\texttt{ClientNetworkHandler}, \texttt{AnalysisClient}). \\
+Địa chỉ không tồn tại, cổng đóng, gửi khi chưa kết nối, ngắt đột ngột. &
+\texttt{Socket}, \texttt{BufferedReader}, \texttt{PrintWriter}, \texttt{AutoCloseable} (\texttt{BoKetNoiMayKhach}, \texttt{MayKhachPhanTich}). \\
 \hline
 
 \textbf{F03} & Đọc tệp văn bản và tách từ & Nghiệp vụ (Lõi) &
-Tệp rỗng, chỉ có dấu câu, dòng cuối thiếu newline, NFC vs NFD, từ có gạch nối (\texttt{COVID-19}, \texttt{4.0}). &
-\texttt{Files.lines} (try-with-resources), \texttt{Normalizer.Form.NFC}, Regex, \texttt{flatMap} (\texttt{TextTokenizer}). \\
+Tệp rỗng, chỉ có dấu câu, dòng cuối thiếu ký tự xuống dòng, NFC và NFD, từ có gạch nối (\texttt{COVID-19}, \texttt{4.0}). &
+\texttt{Files.lines} (try-with-resources), \texttt{Normalizer.Form.NFC}, Regex, \texttt{flatMap} (\texttt{BoTachTu}). \\
 \hline
 
 \textbf{F04} & Đếm tần suất từ bằng \texttt{HashMap} & Nghiệp vụ (Lõi) &
-Hoa/thường lẫn lộn, luồng rỗng/null, NFC và NFD gộp chung bucket. &
-\texttt{HashMap.merge(k, 1, Integer::sum)}, Stream pipeline (\texttt{WordFrequencyService}). \\
+Hoa/thường lẫn lộn, luồng rỗng/null, NFC và NFD gộp chung nhóm. &
+\texttt{HashMap.merge(tu, 1, Integer::sum)}, Stream pipeline (\texttt{DichVuTanSuatTu}). \\
 \hline
 
 \textbf{F05} & Lấy $N$ từ xuất hiện nhiều nhất & Nghiệp vụ (Lõi) &
-$N \le 0$, $N$ lớn hơn số từ duy nhất, tie-break cùng tần suất theo tiếng Việt. &
-\texttt{Stream.sorted}, \texttt{limit(N)}, \texttt{Collator("vi", "VN")}, \texttt{TreeMap} (\texttt{WordFrequencyService}). \\
+$N \le 0$, $N$ lớn hơn số từ duy nhất, cùng tần suất sắp xếp theo tiếng Việt. &
+\texttt{Stream.sorted}, \texttt{limit(N)}, \texttt{Collator("vi", "VN")}, \texttt{TreeMap} (\texttt{DichVuTanSuatTu}). \\
 \hline
 
 \textbf{F06} & Đếm số câu và độ dài câu trung bình & Nghiệp vụ (Lõi) &
 Không có dấu chấm câu, chỉ chứa \texttt{...} hoặc \texttt{!!!}, câu vắt nhiều dòng. &
-Regex \texttt{[.?!]+}, \texttt{IntStream}, \texttt{average() -> OptionalDouble} (\texttt{SentenceAnalyzerService}). \\
+Regex \texttt{[.?!]+}, \texttt{IntStream}, \texttt{average() -> OptionalDouble} (\texttt{DichVuPhanTichCau}). \\
 \hline
 
 \textbf{F07} & Phục vụ nhiều khách đồng thời & Mạng (Lõi) &
 Nhiều khách cùng lúc, 1 khách gửi lệnh lỗi không ảnh hưởng khách khác. &
-Thread-per-connection với \texttt{Runnable} và \texttt{FixedThreadPool} (\texttt{ClientHandler}, \texttt{AnalysisServer}). \\
+Mỗi kết nối một luồng với \texttt{Runnable} và \texttt{FixedThreadPool} (\texttt{BoXuLyMayKhach}, \texttt{MayChuPhanTich}). \\
 \hline
 
 \textbf{F08} & Đếm song song nhiều tệp bằng bể luồng & Đồng thời &
-Danh sách rỗng, 1 tệp, tệp rỗng lẫn tệp lớn, một tệp lỗi giữa batch. &
-\texttt{Callable<Map>}, \texttt{invokeAll}, \texttt{Future}, \texttt{ConcurrentHashMap.merge} (\texttt{ParallelBatchAnalyzer}). \\
+Danh sách rỗng, 1 tệp, tệp rỗng lẫn tệp lớn, một tệp lỗi giữa lô. &
+\texttt{Callable<Map>}, \texttt{invokeAll}, \texttt{Future}, \texttt{ConcurrentHashMap.merge} (\texttt{BoPhanTichSongSong}). \\
 \hline
 
 \textbf{F09} & Đo và so sánh thời gian (Benchmark) & Đồng thời &
 Tệp rất nhỏ (chi phí tạo luồng $>$ xử lý), đảm bảo $\ge 1$ ms tránh chia cho 0. &
-\texttt{System.nanoTime()}, \texttt{record BenchmarkResult} (\texttt{ParallelBatchAnalyzer}). \\
+\texttt{System.nanoTime()}, \texttt{record KetQuaDoHieuNang} (\texttt{BoPhanTichSongSong}). \\
 \hline
 
 \textbf{F10} & Trả bảng thống kê qua socket & Phải làm &
-Bảng lớn nhiều dòng, client đọc hết gói tin mà không bị treo chờ. &
-\texttt{PrintWriter} auto-flush UTF-8, marker \texttt{\textless\textless\textless END\textgreater\textgreater\textgreater} (\texttt{ClientHandler}). \\
+Bảng lớn nhiều dòng, máy khách đọc hết gói tin mà không bị treo chờ. &
+\texttt{PrintWriter} auto-flush UTF-8, dấu kết thúc \texttt{\textless\textless\textless END\textgreater\textgreater\textgreater} (\texttt{BoXuLyMayKhach}). \\
 \hline
 
 \textbf{F11} & So sánh hai tệp (từ chung, từ riêng) & Phải làm &
 Hai tệp giống nhau hoàn toàn (NFC/NFD), khác hoàn toàn, tệp rỗng (Jaccard $= 0.0$). &
-\texttt{Set.retainAll} (giao), \texttt{Set.removeAll} (hiệu), \texttt{ComparisonResult} (\texttt{FileComparisonService}). \\
+\texttt{Set.retainAll} (giao), \texttt{Set.removeAll} (hiệu), \texttt{KetQuaSoSanh} (\texttt{DichVuSoSanhTep}). \\
 \hline
 
 \textbf{F12} & Xuất kết quả thống kê ra tệp CSV & Phải làm &
 Thư mục cha chưa tồn tại, từ chứa dấu phẩy/ngoặc kép, hiển thị Excel UTF-8. &
-\texttt{Files.newBufferedWriter}, UTF-8 BOM \texttt{\textbackslash uFEFF}, chuẩn RFC 4180 (\texttt{CsvExporter}). \\
+\texttt{Files.newBufferedWriter}, UTF-8 BOM \texttt{\textbackslash uFEFF}, chuẩn RFC 4180 (\texttt{BoXuatCsv}). \\
 \hline
 
-\textbf{F13} & Lưu và nạp trạng thái (Persistence) & Phải làm &
-Tệp bị hỏng (truncated), tệp không tồn tại, đường dẫn lồng nhiều cấp. &
-\texttt{ObjectOutputStream} / \texttt{ObjectInputStream}, \texttt{Serializable} (\texttt{StatePersistenceService}). \\
+\textbf{F13} & Lưu và nạp trạng thái & Phải làm &
+Tệp bị hỏng, tệp không tồn tại, đường dẫn lồng nhiều cấp. &
+\texttt{ObjectOutputStream} / \texttt{ObjectInputStream}, \texttt{Serializable} (\texttt{DichVuLuuTruTrangThai}). \\
 \hline
 
 \textbf{F14} & Giao thức lệnh văn bản qua mạng & Mạng (Lõi) &
 Lệnh sai cú pháp, thiếu tham số, đường dẫn chứa khoảng trắng có/không ngoặc kép. &
-\texttt{enum ClientCommand}, \texttt{switch} expression, \texttt{InvalidCommandException} (\texttt{ProtocolParser}). \\
+\texttt{enum LenhMayKhach}, \texttt{switch} expression, \texttt{NgoaiLeLenhKhongHopLe} (\texttt{BoPhanTichGiaoThuc}). \\
 \hline
 
 \textbf{F15*} & Đọc danh mục từ dừng và lọc trước khi đếm & Mở rộng &
-Không có tệp cấu hình (fallback mặc định), hoa/thường và NFC/NFD. &
-\texttt{Files.lines} nạp \texttt{HashSet}, \texttt{Stream.filter(Predicate.not)} (\texttt{StopWordFilter}). \\
+Không có tệp cấu hình (tự động dùng mặc định), hoa/thường và NFC/NFD. &
+\texttt{Files.lines} nạp \texttt{HashSet}, \texttt{Stream.filter(Predicate.not)} (\texttt{BoLocTuDung}). \\
 \hline
 
-\textbf{F16*} & Thống kê cặp từ liền nhau (Bigram) & Mở rộng &
-Danh sách chỉ có 0 hoặc 1 từ, chuẩn hóa NFC/NFD, tie-break tiếng Việt. &
-\texttt{HashMap.merge}, \texttt{Collator}, \texttt{record BigramStat} (\texttt{BigramService}). \\
+\textbf{F16*} & Thống kê cặp từ liền nhau & Mở rộng &
+Danh sách chỉ có 0 hoặc 1 từ, chuẩn hóa NFC/NFD, sắp xếp phụ tiếng Việt. &
+\texttt{HashMap.merge}, \texttt{Collator}, \texttt{record ThongKeCapTu} (\texttt{DichVuCapTu}). \\
 \end{longtable}
 \end{small}
 
@@ -307,25 +307,25 @@ Toàn bộ mã nguồn nghiệp vụ nằm trong gói gốc \texttt{vn.edu.dau.a
         \rowcolor{blue!12}
         \textbf{Tên gói} & \textbf{Số tệp} & \textbf{Các lớp / Record / Enum} & \textbf{Vai trò kiến trúc} \\
         \hline
-        \texttt{model} & 7 & \texttt{WordStat}, \texttt{SentenceStat}, \texttt{FileStat}, \texttt{ComparisonResult}, \texttt{BenchmarkResult}, \texttt{BigramStat}, \texttt{ClientCommand} & Chứa 6 \texttt{record} DTO bất biến hỗ trợ \texttt{Serializable} và 1 \texttt{enum} lệnh giao thức. \\
+        \texttt{model} & 7 & \texttt{ThongKeTu}, \texttt{ThongKeCau}, \texttt{ThongKeTep}, \texttt{KetQuaSoSanh}, \texttt{KetQuaDoHieuNang}, \texttt{ThongKeCapTu}, \texttt{LenhMayKhach} & Chứa 6 \texttt{record} DTO bất biến hỗ trợ \texttt{Serializable} và 1 \texttt{enum} lệnh giao thức. \\
         \hline
-        \texttt{ngoaile} & 2 & \texttt{FileProcessingException}, \texttt{InvalidCommandException} & Ngoại lệ kiểm tra (checked exceptions) tự định nghĩa mang ngữ cảnh đường dẫn hoặc lệnh thô. \\
+        \texttt{ngoaile} & 2 & \texttt{NgoaiLeXuLyTep}, \texttt{NgoaiLeLenhKhongHopLe} & Ngoại lệ kiểm tra tự định nghĩa mang ngữ cảnh đường dẫn hoặc lệnh thô. \\
         \hline
-        \texttt{nghiepvu} & 7 & \texttt{TextTokenizer}, \texttt{WordFrequencyService}, \texttt{SentenceAnalyzerService}, \texttt{FileComparisonService}, \texttt{StopWordFilter}, \texttt{BigramService}, \texttt{TextAnalyzer} & Tầng nghiệp vụ cốt lõi và mở rộng, độc lập hoàn toàn với Socket; lớp \texttt{TextAnalyzer} đóng vai trò Facade. \\
+        \texttt{nghiepvu} & 7 & \texttt{BoTachTu}, \texttt{DichVuTanSuatTu}, \texttt{DichVuPhanTichCau}, \texttt{DichVuSoSanhTep}, \texttt{BoLocTuDung}, \texttt{DichVuCapTu}, \texttt{BoPhanTichVanBan} & Tầng nghiệp vụ cốt lõi và mở rộng, độc lập hoàn toàn với Socket; lớp \texttt{BoPhanTichVanBan} đóng vai trò Facade. \\
         \hline
-        \texttt{dongthoi} & 1 & \texttt{ParallelBatchAnalyzer} & Thực thi phân tích hàng loạt tệp song song qua bể luồng \texttt{ExecutorService} và đo benchmark. \\
+        \texttt{dongthoi} & 1 & \texttt{BoPhanTichSongSong} & Thực thi phân tích hàng loạt tệp song song qua bể luồng \texttt{ExecutorService} và đo hiệu năng. \\
         \hline
-        \texttt{luutru} & 2 & \texttt{CsvExporter}, \texttt{StatePersistenceService} & Lưu trữ dữ liệu ra định dạng CSV (RFC 4180 kèm UTF-8 BOM) và nhị phân (\texttt{ObjectStream}). \\
+        \texttt{luutru} & 2 & \texttt{BoXuatCsv}, \texttt{DichVuLuuTruTrangThai} & Lưu trữ dữ liệu ra định dạng CSV (RFC 4180 kèm UTF-8 BOM) và nhị phân (\texttt{ObjectOutputStream}/\texttt{ObjectInputStream}). \\
         \hline
-        \texttt{mang} & 3 & \texttt{AnalysisServer}, \texttt{ClientHandler}, \texttt{ProtocolParser} & Máy chủ TCP đa luồng lắng nghe kết nối, quản lý luồng phục vụ từng khách và định tuyến lệnh. \\
+        \texttt{mang} & 3 & \texttt{MayChuPhanTich}, \texttt{BoXuLyMayKhach}, \texttt{BoPhanTichGiaoThuc} & Máy chủ TCP đa luồng lắng nghe kết nối, quản lý luồng phục vụ từng khách và định tuyến lệnh. \\
         \hline
-        \texttt{giaodien} & 2 & \texttt{ClientNetworkHandler}, \texttt{AnalysisClient} & Giao tiếp Socket TCP phía khách và giao diện dòng lệnh Console UI tương tác UTF-8. \\
+        \texttt{giaodien} & 2 & \texttt{BoKetNoiMayKhach}, \texttt{MayKhachPhanTich} & Giao tiếp Socket TCP phía khách và giao diện dòng lệnh tương tác UTF-8. \\
         \hline
     \end{tabularx}
 \end{table}
 
 \section{Sơ đồ lớp UML và Mô hình dữ liệu bất biến}
-Sơ đồ lớp chi tiết (Hình~\ref{fig:uml-class}) thể hiện quan hệ giữa các thành phần trong hệ thống. Lớp \texttt{TextAnalyzer} áp dụng mẫu thiết kế \textit{Facade} \cite{gamma1994design}, tập hợp 6 dịch vụ con (\texttt{TextTokenizer}, \texttt{WordFrequencyService}, \texttt{SentenceAnalyzerService}, \texttt{FileComparisonService}, \texttt{StopWordFilter}, \texttt{BigramService}) và cung cấp giao diện thống nhất cho cả tầng mạng và tầng xử lý đồng thời.
+Sơ đồ lớp chi tiết (Hình~\ref{fig:uml-class}) thể hiện quan hệ giữa các thành phần trong hệ thống. Lớp \texttt{BoPhanTichVanBan} áp dụng mẫu thiết kế \textit{Facade} \cite{gamma1994design}, tập hợp 6 dịch vụ con (\texttt{BoTachTu}, \texttt{DichVuTanSuatTu}, \texttt{DichVuPhanTichCau}, \texttt{DichVuSoSanhTep}, \texttt{BoLocTuDung}, \texttt{DichVuCapTu}) và cung cấp giao diện thống nhất cho cả tầng mạng và tầng xử lý đồng thời.
 
 \begin{figure}[H]
     \centering
@@ -334,18 +334,18 @@ Sơ đồ lớp chi tiết (Hình~\ref{fig:uml-class}) thể hiện quan hệ gi
     \label{fig:uml-class}
 \end{figure}
 
-Các đối tượng truyền tải dữ liệu (DTO) trong gói \texttt{model} được cài đặt bằng Java \texttt{record} giúp bảo đảm tính bất biến (immutability), tự động sinh \texttt{equals()}, \texttt{hashCode()}, \texttt{toString()} và hiện thực \texttt{Serializable} để đáp ứng chức năng lưu/nạp trạng thái (F13):
+Các đối tượng truyền tải dữ liệu (DTO) trong gói \texttt{model} được cài đặt bằng Java \texttt{record} giúp bảo đảm tính bất biến, tự động sinh \texttt{equals()}, \texttt{hashCode()}, \texttt{toString()} và hiện thực \texttt{Serializable} để đáp ứng chức năng lưu/nạp trạng thái (F13):
 \begin{itemize}
-    \item \texttt{WordStat(String word, int count)}: Biểu diễn một từ và số lần xuất hiện.
-    \item \texttt{SentenceStat(int sentenceCount, double averageLength)}: Lưu tổng số câu và độ dài trung bình (số từ/câu).
-    \item \texttt{FileStat(String fileName, int totalWords, List<WordStat> topWords, SentenceStat sentenceStat)}: Đóng gói toàn bộ bảng thống kê của một tệp văn bản.
-    \item \texttt{ComparisonResult(Set<String> commonWords, Set<String> uniqueWordsFile1, Set<String> uniqueWordsFile2)}: Sử dụng \textit{compact constructor} để bọc các tập hợp bằng \texttt{Collections.unmodifiableSet(new LinkedHashSet<>(...))}, đồng thời cung cấp phương thức \texttt{similarityRate()} tính chỉ số tương đồng Jaccard.
-    \item \texttt{BenchmarkResult(long seqTimeMs, long parTimeMs, double speedup)}: Lưu kết quả đo thời gian tuần tự, song song và hệ số tăng tốc kèm phương thức \texttt{isParallelFaster()}.
-    \item \texttt{BigramStat(String bigram, int count)}: Lưu thống kê cặp từ liền kề cho chức năng mở rộng F16*.
+    \item \texttt{ThongKeTu(String tu, int soLan)}: Biểu diễn một từ và số lần xuất hiện.
+    \item \texttt{ThongKeCau(int soCau, double doDaiTrungBinh)}: Lưu tổng số câu và độ dài trung bình (số từ/câu).
+    \item \texttt{ThongKeTep(String tenTep, int tongSoTu, List<ThongKeTu> tuPhoBienNhat, ThongKeCau thongKeCau)}: Đóng gói toàn bộ bảng thống kê của một tệp văn bản.
+    \item \texttt{KetQuaSoSanh(Set<String> tuChung, Set<String> tuRiengTep1, Set<String> tuRiengTep2)}: Sử dụng \textit{compact constructor} để bọc các tập hợp bằng \texttt{Collections.unmodifiableSet(new LinkedHashSet<>(...))}, đồng thời cung cấp phương thức \texttt{tiLeTuongDong()} tính chỉ số tương đồng Jaccard.
+    \item \texttt{KetQuaDoHieuNang(long thoiGianTuanTuMs, long thoiGianSongSongMs, double heSoTangToc)}: Lưu kết quả đo thời gian tuần tự, song song và hệ số tăng tốc kèm phương thức \texttt{laSongSongNhanhHon()}.
+    \item \texttt{ThongKeCapTu(String capTu, int soLan)}: Lưu thống kê cặp từ liền kề cho chức năng mở rộng F16*.
 \end{itemize}
 
 \section{Giao thức truyền thông TCP và Sơ đồ tuần tự}
-Máy chủ và máy khách giao tiếp thông qua giao thức văn bản theo dòng (line-based UTF-8 text protocol). Mỗi yêu cầu từ khách là một dòng lệnh tuân thủ 4 lệnh trong \texttt{enum ClientCommand}:
+Máy chủ và máy khách giao tiếp thông qua giao thức văn bản theo dòng UTF-8. Mỗi yêu cầu từ khách là một dòng lệnh tuân thủ 4 lệnh trong \texttt{enum LenhMayKhach}:
 \begin{enumerate}
     \item \texttt{PHAN\_TICH <đường\_dẫn\_tệp> [topN]} (mặc định \texttt{topN = 10}).
     \item \texttt{SO\_SANH <tệp\_1> <tệp\_2>}.
@@ -353,7 +353,7 @@ Máy chủ và máy khách giao tiếp thông qua giao thức văn bản theo d�
     \item \texttt{THOAT} (trả về tín hiệu \texttt{TAM\_BIET} và ngắt kết nối an toàn).
 \end{enumerate}
 
-Để giải quyết bài toán đọc phản hồi nhiều dòng mà không làm máy khách bị treo chờ vô hạn (F10), sau mỗi bảng thống kê hoặc thông báo lỗi, \texttt{ClientHandler} gửi thêm một dòng đánh dấu kết thúc chuẩn là \texttt{\textless\textless\textless END\textgreater\textgreater\textgreater}. Phía máy khách (\texttt{ClientNetworkHandler}) đọc tuần tự bằng \texttt{BufferedReader.readLine()} cho tới khi gặp đúng dấu hiệu này. Hình~\ref{fig:seq-diagram} minh họa toàn bộ trình tự tương tác giữa các đối tượng khi xử lý lệnh \texttt{PHAN\_TICH}.
+Để giải quyết bài toán đọc phản hồi nhiều dòng mà không làm máy khách bị treo chờ vô hạn (F10), sau mỗi bảng thống kê hoặc thông báo lỗi, \texttt{BoXuLyMayKhach} gửi thêm một dòng đánh dấu kết thúc chuẩn là \texttt{\textless\textless\textless END\textgreater\textgreater\textgreater}. Phía máy khách (\texttt{BoKetNoiMayKhach}) đọc tuần tự bằng \texttt{BufferedReader.readLine()} cho tới khi gặp đúng dấu hiệu này. Hình~\ref{fig:seq-diagram} minh họa toàn bộ trình tự tương tác giữa các đối tượng khi xử lý lệnh \texttt{PHAN\_TICH}.
 
 \begin{figure}[H]
     \centering
@@ -368,7 +368,7 @@ Máy chủ và máy khách giao tiếp thông qua giao thức văn bản theo d�
 \chapter{Hiện thực chi tiết các thành phần cốt lõi}
 
 \section{Tầng nghiệp vụ (\texttt{nghiepvu}) và Lưu đồ thuật toán}
-Luồng xử lý trung tâm của tầng nghiệp vụ được mô tả qua lưu đồ thuật toán ở Hình~\ref{fig:core-flowchart}. Khi phương thức \texttt{TextAnalyzer.analyze(Path, int, boolean)} được gọi, hệ thống kiểm tra tính hợp lệ của đường dẫn, đọc dòng văn bản qua \texttt{Files.lines} với cơ chế tự động giải phóng tài nguyên \texttt{try-with-resources}, rồi rẽ thành hai nhánh song hành: phân tích câu (F06) và tách/đếm từ (F03, F04, F05, F15*).
+Luồng xử lý trung tâm của tầng nghiệp vụ được mô tả qua lưu đồ thuật toán ở Hình~\ref{fig:core-flowchart}. Khi phương thức \texttt{BoPhanTichVanBan.phanTich(Path, int, boolean)} được gọi, hệ thống kiểm tra tính hợp lệ của đường dẫn, đọc dòng văn bản qua \texttt{Files.lines} với cơ chế tự động giải phóng tài nguyên \texttt{try-with-resources}, rồi rẽ thành hai nhánh song hành: phân tích câu (F06) và tách/đếm từ (F03, F04, F05, F15*).
 
 \begin{figure}[H]
     \centering
@@ -378,167 +378,158 @@ Luồng xử lý trung tâm của tầng nghiệp vụ được mô tả qua lư
 \end{figure}
 
 \subsection{Tách từ và chuẩn hóa Unicode NFC (F03)}
-Trong \texttt{TextTokenizer}, chuỗi văn bản trước hết được chuẩn hóa về dạng dựng sẵn \texttt{Normalizer.Form.NFC} để triệt tiêu sai khác mã hóa giữa NFC và NFD. Sau đó, biểu thức chính quy \texttt{[\textbackslash p\{L\}\textbackslash p\{N\}]+(?:[-.][\textbackslash p\{L\}\textbackslash p\{N\}]+)*} cho phép tách mọi từ chữ cái Unicode hoặc chữ số, đồng thời giữ nguyên các từ chứa dấu gạch nối hoặc dấu chấm nội từ như \texttt{COVID-19}, \texttt{4.0}, \texttt{AI-driven}.
+Trong \texttt{BoTachTu}, chuỗi văn bản trước hết được chuẩn hóa về dạng dựng sẵn \texttt{Normalizer.Form.NFC} để triệt tiêu sai khác mã hóa giữa NFC và NFD. Sau đó, biểu thức chính quy \texttt{[\textbackslash p\{L\}\textbackslash p\{N\}]+(?:[-.][\textbackslash p\{L\}\textbackslash p\{N\}]+)*} cho phép tách mọi từ chữ cái Unicode hoặc chữ số, đồng thời giữ nguyên các từ chứa dấu gạch nối hoặc dấu chấm nội từ như \texttt{COVID-19}, \texttt{4.0}, \texttt{AI-driven}.
 
-\begin{lstlisting}[caption={Trích đoạn hiện thực TextTokenizer chuẩn hóa NFC và tách từ (F03)}]
-private static final Pattern WORD_PATTERN =
+\begin{lstlisting}[caption={Trích đoạn hiện thực BoTachTu chuẩn hóa NFC và tách từ (F03)}]
+private static final Pattern BIEU_THUC_TU =
         Pattern.compile("[\\p{L}\\p{N}]+(?:[-.][\\p{L}\\p{N}]+)*");
 
-public String normalizeUnicode(String text) {
-    if (text == null || text.trim().isEmpty()) {
+public String chuanHoaUnicode(String vanBan) {
+    if (vanBan == null || vanBan.trim().isEmpty()) {
         return "";
     }
-    // Normalize Vietnamese text to composed Unicode NFC form
-    return Normalizer.normalize(text, Normalizer.Form.NFC);
+    return Normalizer.normalize(vanBan, Normalizer.Form.NFC);
 }
 
-public Stream<String> tokenizeWords(String line) {
-    if (line == null || line.trim().isEmpty()) {
+public Stream<String> tachTu(String dong) {
+    if (dong == null || dong.trim().isEmpty()) {
         return Stream.empty();
     }
-    String normalized = normalizeUnicode(line);
-    return WORD_PATTERN.matcher(normalized)
+    String daChuanHoa = chuanHoaUnicode(dong);
+    return BIEU_THUC_TU.matcher(daChuanHoa)
             .results()
             .map(MatchResult::group)
             .map(String::toLowerCase);
 }
 
-public List<String> tokenizeFile(Path filePath) throws FileProcessingException {
-    if (filePath == null || !Files.isRegularFile(filePath)) {
-        throw new FileProcessingException("Invalid or missing file: " + filePath, filePath);
+public List<String> tachTuTuTep(Path duongDanTep) throws NgoaiLeXuLyTep {
+    if (duongDanTep == null || !Files.exists(duongDanTep) || !Files.isRegularFile(duongDanTep)) {
+        throw new NgoaiLeXuLyTep("Tep khong ton tai hoac khong hop le: " + duongDanTep, duongDanTep);
     }
-    // Auto-close stream via try-with-resources
-    try (Stream<String> lines = Files.lines(filePath, StandardCharsets.UTF_8)) {
-        return lines.map(this::normalizeUnicode)
-                    .flatMap(this::tokenizeWords)
-                    .toList();
+    try (Stream<String> danhSachDong = Files.lines(duongDanTep, StandardCharsets.UTF_8)) {
+        return danhSachDong.map(this::chuanHoaUnicode)
+                           .flatMap(this::tachTu)
+                           .toList();
     } catch (IOException e) {
-        throw new FileProcessingException("I/O error reading file", filePath, e);
+        throw new NgoaiLeXuLyTep("Loi khi doc tep van ban: " + duongDanTep, duongDanTep, e);
     }
 }
 \end{lstlisting}
 
 \subsection{Đếm tần suất, Top-N và Sắp xếp bảng chữ cái tiếng Việt (F04, F05)}
-\texttt{WordFrequencyService} sử dụng \texttt{HashMap.merge(word, 1, Integer::sum)} giúp mã nguồn ngắn gọn, an toàn khi chưa có khóa. Đối với thao tác trích xuất \texttt{top-N}, hệ thống không lạm dụng \texttt{TreeMap} theo giá trị mà sử dụng Stream \texttt{sorted} kết hợp hai tầng so sánh: giảm dần theo tần suất, nếu bằng nhau thì so sánh tăng dần theo \texttt{Collator.getInstance(Locale.of("vi", "VN"))} để xếp đúng dấu thanh và thứ tự bảng chữ cái tiếng Việt. Phương thức \texttt{sortAlphabetical} sử dụng \texttt{TreeMap<String, Integer>(collator)} đúng mục đích xuất danh mục A--Z.
+\texttt{DichVuTanSuatTu} sử dụng \texttt{HashMap.merge(tu, 1, Integer::sum)} giúp mã nguồn ngắn gọn, an toàn khi chưa có khóa. Đối với thao tác trích xuất \texttt{layTopN}, hệ thống không lạm dụng \texttt{TreeMap} theo giá trị mà sử dụng Stream \texttt{sorted} kết hợp hai tầng so sánh: giảm dần theo tần suất, nếu bằng nhau thì so sánh tăng dần theo \texttt{Collator.getInstance(Locale.of("vi", "VN"))} để xếp đúng dấu thanh và thứ tự bảng chữ cái tiếng Việt. Phương thức \texttt{sapXepTheoBangChuCai} sử dụng \texttt{TreeMap<String, Integer>(boSoSanhViet)} đúng mục đích xuất danh mục A--Z.
 
-\subsection{Đếm câu, So sánh tập hợp, Lọc từ dừng và Bigram (F06, F11, F15*, F16*)}
+\subsection{Đếm câu, So sánh tập hợp, Lọc từ dừng và Cặp từ (F06, F11, F15*, F16*)}
 \begin{itemize}
-    \item \textbf{F06 (\texttt{SentenceAnalyzerService}):} Gộp các dòng hợp lệ bằng \texttt{Collectors.joining(" ")}, tách câu bằng regex \texttt{[.?!]+}, lọc bỏ phân đoạn chỉ chứa dấu câu rồi dùng \texttt{IntStream.average()} trả về \texttt{OptionalDouble}, tránh lỗi chia cho 0 với văn bản rỗng.
-    \item \textbf{F11 (\texttt{FileComparisonService}):} Sao chép tập khóa vào \texttt{TreeSet} để không làm biến đổi dữ liệu đầu vào, sau đó gọi \texttt{retainAll} (phép giao $A \cap B$) và \texttt{removeAll} (phép hiệu $A \setminus B$), tính chỉ số Jaccard $J(A, B) = |A \cap B| / |A \cup B|$.
-    \item \textbf{F15* (\texttt{StopWordFilter}):} Ưu tiên nạp từ tệp cấu hình \texttt{data/stopwords\_vi.txt} bằng \texttt{Files.lines}; nếu tệp không tồn tại thì tự động dùng tập \texttt{DEFAULT\_STOP\_WORDS}. Lọc luồng từ bằng \texttt{words.filter(Predicate.not(this::isStopWord))}.
-    \item \textbf{F16* (\texttt{BigramService}):} Duyệt các cặp từ liên tiếp $(w_i, w_{i+1})$ sau chuẩn hóa chữ thường và NFC, đếm tần suất bằng \texttt{HashMap.merge} và xếp hạng Top-$N$ bigram kèm tie-breaker \texttt{Collator} tiếng Việt.
+    \item \textbf{F06 (\texttt{DichVuPhanTichCau}):} Gộp các dòng hợp lệ bằng \texttt{Collectors.joining(" ")}, tách câu bằng regex \texttt{[.?!]+}, lọc bỏ phân đoạn chỉ chứa dấu câu rồi dùng \texttt{IntStream.average()} trả về \texttt{OptionalDouble}, tránh lỗi chia cho 0 với văn bản rỗng.
+    \item \textbf{F11 (\texttt{DichVuSoSanhTep}):} Sao chép tập khóa vào \texttt{TreeSet} để không làm biến đổi dữ liệu đầu vào, sau đó gọi \texttt{retainAll} (phép giao $A \cap B$) và \texttt{removeAll} (phép hiệu $A \setminus B$), tính chỉ số Jaccard $J(A, B) = |A \cap B| / |A \cup B|$.
+    \item \textbf{F15* (\texttt{BoLocTuDung}):} Ưu tiên nạp từ tệp cấu hình \texttt{data/stopwords\_vi.txt} bằng \texttt{Files.lines}; nếu tệp không tồn tại thì tự động dùng tập \texttt{TU\_DUNG\_MAC\_DINH}. Lọc luồng từ bằng \texttt{luongTu.filter(Predicate.not(this::laTuDung))}.
+    \item \textbf{F16* (\texttt{DichVuCapTu}):} Duyệt các cặp từ liên tiếp $(w_i, w_{i+1})$ sau chuẩn hóa chữ thường và NFC, đếm tần suất bằng \texttt{HashMap.merge} và xếp hạng Top-$N$ cặp từ kèm sắp xếp phụ \texttt{Collator} tiếng Việt.
 \end{itemize}
 
 \section{Xử lý đồng thời và Đo hiệu năng (\texttt{dongthoi} -- F08, F09)}
-Lớp \texttt{ParallelBatchAnalyzer} (hiện thực \texttt{AutoCloseable}) nhận vào một \texttt{ExecutorService} (hoặc tự khởi tạo bể luồng bằng số nhân CPU logic \texttt{Runtime.getRuntime().availableProcessors()}). Mỗi tệp trong danh sách được bọc thành một tác vụ \texttt{Callable<Map<String, Integer>>}. Các luồng công nhân đọc và đếm độc lập tệp được giao rồi gộp đồng thời vào \texttt{ConcurrentHashMap} dùng chung qua \texttt{resultMap.merge(word, count, Integer::sum)}.
+Lớp \texttt{BoPhanTichSongSong} (hiện thực \texttt{AutoCloseable}) nhận vào một \texttt{ExecutorService} (hoặc tự khởi tạo bể luồng bằng số nhân CPU logic \texttt{Runtime.getRuntime().availableProcessors()}). Mỗi tệp trong danh sách được bọc thành một tác vụ \texttt{Callable<Map<String, Integer>>}. Các luồng công nhân đọc và đếm độc lập tệp được giao rồi gộp đồng thời vào \texttt{ConcurrentHashMap} dùng chung qua \texttt{bangKetQua.merge(tu, soLan, Integer::sum)}.
 
-\begin{lstlisting}[caption={Đếm song song bằng ExecutorService và ConcurrentHashMap.merge (F08, F09)}]
-public Map<String, Integer> countMultipleFiles(List<Path> files)
-        throws FileProcessingException {
-    if (files == null || files.isEmpty()) {
+\begin{lstlisting}[caption={Đếm song song bằng ExecutorService và ConcurrentHashMap.merge trong BoPhanTichSongSong (F08, F09)}]
+public Map<String, Integer> demNhieuTep(List<Path> danhSachTep) throws NgoaiLeXuLyTep {
+    if (danhSachTep == null || danhSachTep.isEmpty()) {
         return new ConcurrentHashMap<>();
     }
-    ConcurrentHashMap<String, Integer> resultMap = new ConcurrentHashMap<>();
+    ConcurrentHashMap<String, Integer> bangKetQua = new ConcurrentHashMap<>();
 
-    // Create one Callable task per input file
-    List<Callable<Map<String, Integer>>> tasks = files.stream()
-            .<Callable<Map<String, Integer>>>map(file -> () -> {
-                Map<String, Integer> singleCounts = countSingleFile(file);
-                // Atomically merge per-file word counts across worker threads
-                singleCounts.forEach((word, count) ->
-                        resultMap.merge(word, count, Integer::sum));
-                return singleCounts;
+    List<Callable<Map<String, Integer>>> danhSachTacVu = danhSachTep.stream()
+            .<Callable<Map<String, Integer>>>map(tep -> () -> {
+                Map<String, Integer> tanSuatMotTep = demMotTep(tep);
+                tanSuatMotTep.forEach((tu, soLan) ->
+                        bangKetQua.merge(tu, soLan, Integer::sum));
+                return tanSuatMotTep;
             })
             .toList();
 
     try {
-        List<Future<Map<String, Integer>>> futures = threadPool.invokeAll(tasks);
-        for (Future<Map<String, Integer>> future : futures) {
-            future.get(); // Propagate worker exceptions if any
+        List<Future<Map<String, Integer>>> danhSachTuongLai = beLuong.invokeAll(danhSachTacVu);
+        for (Future<Map<String, Integer>> tuongLai : danhSachTuongLai) {
+            tuongLai.get();
         }
     } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
-        throw new FileProcessingException("Parallel batch interrupted", null, e);
+        throw new NgoaiLeXuLyTep("Qua trinh xu ly song song bi gian doan", null, e);
     } catch (ExecutionException e) {
-        Throwable cause = e.getCause();
-        if (cause instanceof FileProcessingException fpe) {
-            throw fpe;
+        Throwable nguyenNhan = e.getCause();
+        if (nguyenNhan instanceof NgoaiLeXuLyTep loiTep) {
+            throw loiTep;
         }
-        throw new FileProcessingException("Worker thread failure", null, cause);
+        throw new NgoaiLeXuLyTep("Loi xu ly tep trong luong con", null, nguyenNhan);
     }
-    return resultMap;
+    return bangKetQua;
 }
 \end{lstlisting}
 
-Phương thức \texttt{runBenchmark(List<Path>)} sử dụng \texttt{System.nanoTime()} để đo riêng thời gian thực thi tuần tự (dùng \texttt{HashMap.merge}) và thời gian song song (gọi \texttt{countMultipleFiles}), sau đó quy đổi sang milliseconds (làm tròn tối thiểu $1\text{ ms}$) và tính hệ số tăng tốc $\text{Speedup} = T_{\text{seq}} / T_{\text{par}}$.
+Phương thức \texttt{chayDoHieuNang(List<Path>)} sử dụng \texttt{System.nanoTime()} để đo riêng thời gian thực thi tuần tự (dùng \texttt{HashMap.merge}) và thời gian song song (gọi \texttt{demNhieuTep}), sau đó quy đổi sang milliseconds (làm tròn tối thiểu $1\text{ ms}$) và tính hệ số tăng tốc $\text{Speedup} = T_{\text{tuần tự}} / T_{\text{song song}}$.
 
-\section{Tầng mạng đa luồng và Máy khách Console (\texttt{mang}, \texttt{giaodien})}
-Máy chủ \texttt{AnalysisServer} sử dụng \texttt{ServerSocket} lắng nghe trên cổng cấu hình (mặc định \texttt{9999}) cùng bể luồng \texttt{Executors.newFixedThreadPool}. Để hỗ trợ kiểm thử tự động đáng tin cậy mà không cần \texttt{Thread.sleep} mơ hồ, lớp tích hợp sẵn \texttt{CountDownLatch startLatch} cho phép kiểm thử đợi chính xác thời điểm cổng socket đã mở (\texttt{awaitStarted}), hỗ trợ cả cổng động \texttt{port = 0}.
+\section{Tầng mạng đa luồng và Máy khách dòng lệnh (\texttt{mang}, \texttt{giaodien})}
+Máy chủ \texttt{MayChuPhanTich} sử dụng \texttt{ServerSocket} lắng nghe trên cổng cấu hình (mặc định \texttt{9999}) cùng bể luồng \texttt{Executors.newFixedThreadPool}. Để hỗ trợ kiểm thử tự động đáng tin cậy mà không cần \texttt{Thread.sleep} mơ hồ, lớp tích hợp sẵn \texttt{CountDownLatch chotKhoiDong} cho phép kiểm thử đợi chính xác thời điểm cổng socket đã mở (\texttt{choKhoiDong}), hỗ trợ cả cổng động \texttt{cong = 0}.
 
-Mỗi kết nối mới được giao cho một \texttt{ClientHandler} triển khai \texttt{Runnable}, đọc lệnh theo dòng UTF-8, phân tích qua \texttt{ProtocolParser} sử dụng cú pháp \texttt{switch} expression của Java 21 và giữ kết nối sống ngay cả khi máy khách nhập sai lệnh cho tới khi nhận được \texttt{THOAT}.
+Mỗi kết nối mới được giao cho một \texttt{BoXuLyMayKhach} triển khai \texttt{Runnable}, đọc lệnh theo dòng UTF-8, phân tích qua \texttt{BoPhanTichGiaoThuc} sử dụng cú pháp \texttt{switch} expression của Java 21 và giữ kết nối sống ngay cả khi máy khách nhập sai lệnh cho tới khi nhận được \texttt{THOAT}.
 
-\begin{lstlisting}[caption={Định tuyến giao thức bằng switch expression trong ProtocolParser (F14)}]
-public String processCommand(String rawCommand,
-                             TextAnalyzer analyzer,
-                             ParallelBatchAnalyzer batchAnalyzer)
-        throws InvalidCommandException {
-    if (rawCommand == null || rawCommand.trim().isEmpty()) {
-        throw new InvalidCommandException("Command cannot be empty", rawCommand);
+\begin{lstlisting}[caption={Định tuyến giao thức bằng switch expression trong BoPhanTichGiaoThuc (F14)}]
+public String xuLyLenh(String lenhTho,
+                       BoPhanTichVanBan boPhanTich,
+                       BoPhanTichSongSong boPhanTichSongSong)
+        throws NgoaiLeLenhKhongHopLe {
+    if (lenhTho == null || lenhTho.trim().isEmpty()) {
+        throw new NgoaiLeLenhKhongHopLe("Chuoi lenh khong duoc de trong", lenhTho);
     }
 
-    // Parse command tokens supporting quoted file paths with spaces
-    List<String> tokens = parseTokens(rawCommand.trim());
-    ClientCommand command = ClientCommand.fromString(tokens.get(0));
+    List<String> thamSo = tachThamSo(lenhTho.trim());
+    LenhMayKhach lenh = LenhMayKhach.tuChuoi(thamSo.get(0));
 
-    // Java 21 switch expression guarantees exhaustive command dispatch
-    return switch (command) {
-        case PHAN_TICH -> handlePhanTich(tokens, rawCommand, analyzer);
-        case SO_SANH   -> handleSoSanh(tokens, rawCommand, analyzer);
-        case BENCHMARK -> handleBenchmark(tokens, rawCommand, analyzer, batchAnalyzer);
-        case THOAT     -> DISCONNECT_SIGNAL + ": Connection closed.";
+    return switch (lenh) {
+        case PHAN_TICH -> xuLyPhanTich(thamSo, lenhTho, boPhanTich);
+        case SO_SANH   -> xuLySoSanh(thamSo, lenhTho, boPhanTich);
+        case BENCHMARK -> xuLyDoHieuNang(thamSo, lenhTho, boPhanTich, boPhanTichSongSong);
+        case THOAT     -> TIN_HIEU_NGAT_KET_NOI + ": Da ngat ket noi.";
     };
 }
 \end{lstlisting}
 
 \section{Tầng lưu trữ và Tuần tự hóa (\texttt{luutru} -- F12, F13)}
 \begin{itemize}
-    \item \textbf{\texttt{CsvExporter} (F12):} Tự động tạo cây thư mục cha bằng \texttt{Files.createDirectories} nếu chưa tồn tại, ghi ký tự UTF-8 BOM (\texttt{\textbackslash uFEFF}) ở đầu tệp để Microsoft Excel mở tệp tiếng Việt không bị lỗi mã hóa, và thoát ký tự dấu phẩy (\texttt{,}) hoặc dấu ngoặc kép (\texttt{"}) theo chuẩn RFC 4180 \cite{rfc4180}.
-    \item \textbf{\texttt{StatePersistenceService} (F13):} Sử dụng \texttt{ObjectOutputStream} và \texttt{ObjectInputStream} kết hợp \texttt{try-with-resources} để tuần tự hóa toàn bộ \texttt{FileStat}, \texttt{ComparisonResult}, \texttt{BenchmarkResult}. Mọi ngoại lệ tệp hỏng (\texttt{EOFException}, \texttt{StreamCorruptedException}) hoặc sai phiên bản lớp đều được bọc thành \texttt{FileProcessingException} có thông điệp rõ ràng.
+    \item \textbf{\texttt{BoXuatCsv} (F12):} Tự động tạo cây thư mục cha bằng \texttt{Files.createDirectories} nếu chưa tồn tại, ghi ký tự UTF-8 BOM (\texttt{\textbackslash uFEFF}) ở đầu tệp để Microsoft Excel mở tệp tiếng Việt không bị lỗi mã hóa, và thoát ký tự dấu phẩy (\texttt{,}) hoặc dấu ngoặc kép (\texttt{"}) theo chuẩn RFC 4180 \cite{rfc4180}.
+    \item \textbf{\texttt{DichVuLuuTruTrangThai} (F13):} Sử dụng \texttt{ObjectOutputStream} và \texttt{ObjectInputStream} kết hợp \texttt{try-with-resources} để tuần tự hóa toàn bộ \texttt{ThongKeTep}, \texttt{KetQuaSoSanh}, \texttt{KetQuaDoHieuNang}. Mọi ngoại lệ tệp hỏng (\texttt{EOFException}, \texttt{StreamCorruptedException}) hoặc sai phiên bản lớp đều được bọc thành \texttt{NgoaiLeXuLyTep} có thông điệp rõ ràng.
 \end{itemize}
 
-\begin{lstlisting}[caption={Xuất CSV chuẩn RFC 4180 kèm UTF-8 BOM trong CsvExporter (F12)}]
-private static final String UTF8_BOM = "\uFEFF";
+\begin{lstlisting}[caption={Xuất CSV chuẩn RFC 4180 kèm UTF-8 BOM trong BoXuatCsv (F12)}]
+private static final String KY_TU_BOM_UTF8 = "\uFEFF";
 
-public void exportWordStats(List<WordStat> stats, Path outputPath)
-        throws FileProcessingException {
-    validatePath(outputPath);
-    prepareParentDirectory(outputPath);
+public void xuatThongKeTu(List<ThongKeTu> danhSachThongKe, Path duongDanXuat)
+        throws NgoaiLeXuLyTep {
+    kiemTraDuongDan(duongDanXuat);
+    chuanBiThuMucCha(duongDanXuat);
 
-    try (BufferedWriter writer = Files.newBufferedWriter(outputPath, StandardCharsets.UTF_8)) {
-        // Write UTF-8 BOM for proper Vietnamese rendering in Excel
-        writer.write(UTF8_BOM);
-        writer.write("Rank,Word,Frequency");
-        writer.newLine();
+    try (BufferedWriter boGhi = Files.newBufferedWriter(duongDanXuat, StandardCharsets.UTF_8)) {
+        boGhi.write(KY_TU_BOM_UTF8);
+        boGhi.write(TIEU_DE_TU_PHO_BIEN);
+        boGhi.newLine();
 
-        int rank = 1;
-        for (WordStat ws : stats) {
-            if (ws != null) {
-                writer.write(rank++ + "," + escapeCsv(ws.word()) + "," + ws.count());
-                writer.newLine();
+        int thuTu = 1;
+        for (ThongKeTu thongKe : danhSachThongKe) {
+            if (thongKe != null) {
+                boGhi.write(thuTu++ + "," + thoatKyTuCsv(thongKe.tu()) + "," + thongKe.soLan());
+                boGhi.newLine();
             }
         }
     } catch (IOException e) {
-        throw new FileProcessingException("Failed to export CSV", outputPath, e);
+        throw new NgoaiLeXuLyTep("Loi khi xuat du lieu CSV: " + duongDanXuat, duongDanXuat, e);
     }
 }
 
-private String escapeCsv(String value) {
-    if (value == null) return "";
-    // Wrap and double-escape quotes when special CSV characters appear
-    if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
-        return "\"" + value.replace("\"", "\"\"") + "\"";
+private String thoatKyTuCsv(String giaTri) {
+    if (giaTri == null) return "";
+    if (giaTri.contains(",") || giaTri.contains("\"") || giaTri.contains("\n")) {
+        return "\"" + giaTri.replace("\"", "\"\"") + "\"";
     }
-    return value;
+    return giaTri;
 }
 \end{lstlisting}
 
@@ -568,33 +559,33 @@ Hệ thống ghi nhận tổng cộng \textbf{17 containers} (bao gồm 3 platfo
         \rowcolor{blue!12}
         \textbf{STT} & \textbf{Lớp kiểm thử} & \textbf{Chức năng} & \textbf{Số test} & \textbf{Phạm vi trường hợp biên đã kiểm chứng} \\
         \hline
-        1 & \texttt{SampleJUnit5Test} & Model & 3/3 & Tính bất biến record \texttt{WordStat}, \texttt{SentenceStat}, \texttt{BenchmarkResult}. \\
+        1 & \texttt{KiemThuMauJUnit5Test} & Model & 3/3 & Tính bất biến record \texttt{ThongKeTu}, \texttt{ThongKeCau}, \texttt{KetQuaDoHieuNang}. \\
         \hline
-        2 & \texttt{TextTokenizerTest} & F03 & 7/7 & Tệp rỗng, dấu câu, thiếu newline cuối, giữ \texttt{COVID-19}/\texttt{4.0}, NFC vs NFD. \\
+        2 & \texttt{BoTachTuTest} & F03 & 7/7 & Tệp rỗng, dấu câu, thiếu ký tự xuống dòng cuối, giữ \texttt{COVID-19}/\texttt{4.0}, NFC và NFD. \\
         \hline
-        3 & \texttt{WordFrequencyServiceTest} & F04, F05 & 13/13 & Luồng rỗng, hoa/thường, NFC/NFD cùng bucket, $N \le 0$, $N > \text{size}$, tie-break tiếng Việt, \texttt{TreeMap}. \\
+        3 & \texttt{DichVuTanSuatTuTest} & F04, F05 & 13/13 & Luồng rỗng, hoa/thường, NFC/NFD cùng nhóm, $N \le 0$, $N > \text{size}$, sắp xếp tiếng Việt, \texttt{TreeMap}. \\
         \hline
-        4 & \texttt{SentenceAnalyzerServiceTest} & F06 & 7/7 & Không dấu chấm, dấu liên tiếp (\texttt{...}, \texttt{!!!}), câu nối qua nhiều dòng. \\
+        4 & \texttt{DichVuPhanTichCauTest} & F06 & 7/7 & Không dấu chấm, dấu liên tiếp (\texttt{...}, \texttt{!!!}), câu nối qua nhiều dòng. \\
         \hline
-        5 & \texttt{TextAnalyzerTest} & Facade & 12/12 & Tích hợp F03--F06, \texttt{compareFiles} NFC/NFD ($100\%$ tương đồng), bật/tắt \texttt{StopWordFilter}. \\
+        5 & \texttt{BoPhanTichVanBanTest} & Facade & 12/12 & Tích hợp F03--F06, \texttt{soSanhTep} NFC/NFD ($100\%$ tương đồng), bật/tắt \texttt{BoLocTuDung}. \\
         \hline
-        6 & \texttt{TcpServerTest} & F01, F07, F10 & 5/5 & Cổng âm/pool $\le 0$, khởi động/dừng an toàn, 5 client đồng thời, giữ kết nối khi lỗi lệnh. \\
+        6 & \texttt{MayChuTcpTest} & F01, F07, F10 & 5/5 & Cổng âm/bể luồng $\le 0$, khởi động/dừng an toàn, 5 máy khách đồng thời, giữ kết nối khi lỗi lệnh. \\
         \hline
-        7 & \texttt{ClientNetworkHandlerTest} & F02 & 8/8 & Cổng đóng, host sai, gửi khi chưa mở/đã đóng kết nối, phiên tương tác \texttt{AnalysisClient}. \\
+        7 & \texttt{BoKetNoiMayKhachTest} & F02 & 8/8 & Cổng đóng, địa chỉ sai, gửi khi chưa mở/đã đóng kết nối, phiên tương tác \texttt{MayKhachPhanTich}. \\
         \hline
-        8 & \texttt{ParallelBatchAnalyzerTest} & F08, F09 & 16/16 & Gộp an toàn nhiều luồng vào \texttt{ConcurrentHashMap}, batch hỗn hợp rỗng/lỗi, \texttt{BENCHMARK}. \\
+        8 & \texttt{BoPhanTichSongSongTest} & F08, F09 & 16/16 & Gộp an toàn nhiều luồng vào \texttt{ConcurrentHashMap}, lô hỗn hợp rỗng/lỗi, \texttt{BENCHMARK}. \\
         \hline
-        9 & \texttt{FileComparisonServiceTest} & F11 & 8/8 & Giao/hiệu tập hợp, hai tập giống hệt ($1.0$), khác hoàn toàn ($0.0$), tập rỗng không bị \texttt{NaN}. \\
+        9 & \texttt{DichVuSoSanhTepTest} & F11 & 8/8 & Giao/hiệu tập hợp, hai tập giống hệt ($1.0$), khác hoàn toàn ($0.0$), tập rỗng không bị \texttt{NaN}. \\
         \hline
-        10 & \texttt{ProtocolParserTest} & F14 & 18/18 & Hoa/thường tên lệnh, thiếu tham số, đường dẫn chứa khoảng trắng, định tuyến đủ 4 lệnh. \\
+        10 & \texttt{BoPhanTichGiaoThucTest} & F14 & 18/18 & Hoa/thường tên lệnh, thiếu tham số, đường dẫn chứa khoảng trắng, định tuyến đủ 4 lệnh. \\
         \hline
-        11 & \texttt{StopWordFilterTest} & F15* & 6/6 & Nạp \texttt{data/stopwords\_vi.txt}, không phân biệt hoa/thường \& NFC/NFD, lọc Stream. \\
+        11 & \texttt{BoLocTuDungTest} & F15* & 6/6 & Nạp \texttt{data/stopwords\_vi.txt}, không phân biệt hoa/thường \& NFC/NFD, lọc Stream. \\
         \hline
-        12 & \texttt{BigramServiceTest} & F16* & 8/8 & Danh sách $0$/$1$ từ, chuẩn hóa NFC/NFD, $N \le 0$, tie-break tiếng Việt, tích hợp \texttt{TextAnalyzer}. \\
+        12 & \texttt{DichVuCapTuTest} & F16* & 8/8 & Danh sách $0$/$1$ từ, chuẩn hóa NFC/NFD, $N \le 0$, sắp xếp tiếng Việt, tích hợp \texttt{BoPhanTichVanBan}. \\
         \hline
-        13 & \texttt{CsvExporterTest} & F12 & 6/6 & UTF-8 BOM, tạo thư mục cha tự động, thoát dấu phẩy và dấu ngoặc kép chuẩn RFC 4180. \\
+        13 & \texttt{BoXuatCsvTest} & F12 & 6/6 & UTF-8 BOM, tạo thư mục cha tự động, thoát dấu phẩy và dấu ngoặc kép chuẩn RFC 4180. \\
         \hline
-        14 & \texttt{StatePersistenceServiceTest} & F13 & 6/6 & Lưu/nạp \texttt{FileStat} khớp $100\%$, bắt lỗi tệp hỏng (corrupted/truncated), tạo thư mục cha. \\
+        14 & \texttt{DichVuLuuTruTrangThaiTest} & F13 & 6/6 & Lưu/nạp \texttt{ThongKeTep} khớp $100\%$, bắt lỗi tệp hỏng, tạo thư mục cha. \\
         \hline
         \rowcolor{green!12}
         \multicolumn{3}{|c|}{\textbf{TỔNG CỘNG (17 containers, thời gian 2524 ms)}} & \textbf{123/123} & \textbf{Xanh 100\% (123 passed, 0 failed, 0 skipped)} \\
@@ -605,15 +596,15 @@ Hệ thống ghi nhận tổng cộng \textbf{17 containers} (bao gồm 3 platfo
 \section{Kết quả phân tích thực nghiệm trên tập dữ liệu mẫu}
 Khi chạy kiểm thử thực tế với bộ dữ liệu mẫu tiếng Việt trong thư mục \texttt{data/}:
 \begin{itemize}
-    \item \textbf{Phân tích tệp \texttt{data/vanban1\_nfc.txt} (891 bytes):} Tổng số từ là \textbf{145 từ}, số câu là \textbf{7 câu}, độ dài trung bình \textbf{20,86 từ/câu}. Khi chưa lọc từ dừng, top 5 từ gồm: \textit{``và''} (5), \textit{``công''} (3), \textit{``đại''} (3), \textit{``đề''} (3), \textit{``học''} (3). Khi kích hoạt \texttt{StopWordFilter} (F15*), hư từ \textit{``và''} bị loại khỏi kết quả, top 5 còn lại đều là các thực từ mang nghĩa: \textit{``công''}, \textit{``đại''}, \textit{``đề''}, \textit{``học''}, \textit{``kỹ''} (cùng 3 lần).
-    \item \textbf{Thống kê Bigram (F16*) trên \texttt{vanban1\_nfc.txt}:} 5 cặp từ đứng đầu lần lượt là \textit{``công nghệ''} (3 lần), \textit{``đề tài''} (2 lần), \textit{``lập trình''} (2 lần), \textit{``sinh viên''} (2 lần) và \textit{``4.0 công''} (1 lần).
+    \item \textbf{Phân tích tệp \texttt{data/vanban1\_nfc.txt} (891 bytes):} Tổng số từ là \textbf{145 từ}, số câu là \textbf{7 câu}, độ dài trung bình \textbf{20,86 từ/câu}. Khi chưa lọc từ dừng, top 5 từ gồm: \textit{``và''} (5), \textit{``công''} (3), \textit{``đại''} (3), \textit{``đề''} (3), \textit{``học''} (3). Khi kích hoạt \texttt{BoLocTuDung} (F15*), hư từ \textit{``và''} bị loại khỏi kết quả, top 5 còn lại đều là các thực từ mang nghĩa: \textit{``công''}, \textit{``đại''}, \textit{``đề''}, \textit{``học''}, \textit{``kỹ''} (cùng 3 lần).
+    \item \textbf{Thống kê cặp từ liền nhau (F16*) trên \texttt{vanban1\_nfc.txt}:} 5 cặp từ đứng đầu lần lượt là \textit{``công nghệ''} (3 lần), \textit{``đề tài''} (2 lần), \textit{``lập trình''} (2 lần), \textit{``sinh viên''} (2 lần) và \textit{``4.0 công''} (1 lần).
     \item \textbf{So sánh hai tệp (F11):} Khi đối sánh \texttt{vanban1\_nfc.txt} với \texttt{vanban2\_nfd.txt} (chữ NFD tổ hợp), hệ thống nhận diện chính xác \textbf{46 từ chung}, 68 từ riêng tệp 1, 29 từ riêng tệp 2 (chỉ số tương đồng Jaccard \textbf{32,17\%}); so với \texttt{vanban\_so\_sanh.txt} cho ra \textbf{45 từ chung}, 69 từ riêng tệp 1, 16 từ riêng tệp 2 (Jaccard \textbf{34,62\%}).
 \end{itemize}
 
-\section{Thực nghiệm Benchmark: Tuần tự vs Song song}
+\section{Thực nghiệm Benchmark: Tuần tự và Song song}
 Thử nghiệm đo hiệu năng được tiến hành trực tiếp trên JDK 21.0.13+9 trên hệ thống \textbf{12 luồng CPU logic} ở hai chế độ:
 \begin{enumerate}
-    \item \textbf{Chế độ chạy mặc định \texttt{ParallelBenchmarkTest} (Cold run, bể 4 luồng trên 3 tệp mẫu):} Tổng cộng tìm thấy 158 từ phân biệt; thời gian tuần tự là \textbf{12 ms}, thời gian song song là \textbf{5 ms}, đạt hệ số tăng tốc \textbf{2,40x}.
+    \item \textbf{Chế độ chạy mặc định \texttt{KiemThuDoHieuNangSongSong} (Cold run, bể 4 luồng trên 3 tệp mẫu):} Tổng cộng tìm thấy 158 từ phân biệt; thời gian tuần tự là \textbf{12 ms}, thời gian song song là \textbf{5 ms}, đạt hệ số tăng tốc \textbf{2,40x}.
     \item \textbf{Thử nghiệm đa quy mô sau khởi động JIT (Warmup JVM):} Đo trên 3 quy mô tập dữ liệu với kích thước bể luồng thay đổi (2, 4 và 8 luồng). Kết quả thực nghiệm ghi nhận trong Bảng~\ref{tab:benchmark} và trực quan hóa ở Hình~\ref{fig:benchmark-chart}.
 \end{enumerate}
 

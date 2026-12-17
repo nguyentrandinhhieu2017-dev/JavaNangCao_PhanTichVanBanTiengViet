@@ -1,87 +1,86 @@
-<mxfile host="Antigravity" modified="2026-11-19T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+<mxfile host="Antigravity" modified="2026-12-17T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
   <diagram id="diag_decomp" name="PhanRaChucNang">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900">
+    <mxGraphModel dx="1440" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="640">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="&lt;b&gt;HỆ THỐNG PHÂN TÍCH VĂN BẢN TIẾNG VIỆT QUA MẠNG TCP (Đ07)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#1D4ED8;fontColor=#ffffff;fontSize=18;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="400" y="40" width="600" height="60" as="geometry"/>
+        <mxCell id="title" value="&lt;b&gt;HỆ THỐNG PHÂN TÍCH VĂN BẢN TIẾNG VIỆT QUA MẠNG TCP (Đ07)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#1D4ED8;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="30" width="700" height="58" as="geometry"/>
         </mxCell>
-        <!-- Cluster 1 -->
-        <mxCell id="c1" value="1. Tầng Nghiệp Vụ Cốt Lõi" style="swimlane;startSize=30;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="160" width="240" height="420" as="geometry"/>
+        <mxCell id="c1" value="1. Tầng Nghiệp Vụ Cốt Lõi" style="swimlane;startSize=32;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="140" width="256" height="440" as="geometry"/>
         </mxCell>
-        <mxCell id="f03" value="&lt;b&gt;F03: Đọc tệp &amp; tách từ&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Files.lines · NFC · Gạch nối&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;" vertex="1" parent="c1">
-          <mxGeometry x="15" y="45" width="210" height="60" as="geometry"/>
+        <mxCell id="f03" value="&lt;b&gt;F03: Đọc tệp &amp; tách từ&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoTachTu · Files.lines · NFC&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;fontSize=12;" vertex="1" parent="c1">
+          <mxGeometry x="13" y="48" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f04" value="&lt;b&gt;F04: Đếm tần suất từ&lt;/b&gt;&lt;br/&gt;&lt;small&gt;HashMap · merge&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;" vertex="1" parent="c1">
-          <mxGeometry x="15" y="130" width="210" height="60" as="geometry"/>
+        <mxCell id="f04" value="&lt;b&gt;F04: Đếm tần suất từ&lt;/b&gt;&lt;br/&gt;&lt;small&gt;DichVuTanSuatTu · HashMap.merge&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;fontSize=12;" vertex="1" parent="c1">
+          <mxGeometry x="13" y="140" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f05" value="&lt;b&gt;F05: Top-N &amp; Sắp xếp A-Z&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Stream sorted limit · TreeMap&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;" vertex="1" parent="c1">
-          <mxGeometry x="15" y="215" width="210" height="60" as="geometry"/>
+        <mxCell id="f05" value="&lt;b&gt;F05: Top-N &amp; Sắp xếp A-Z&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Stream sorted limit · TreeMap · Collator&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;fontSize=12;" vertex="1" parent="c1">
+          <mxGeometry x="13" y="232" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f06" value="&lt;b&gt;F06: Đếm câu &amp; độ dài TB&lt;/b&gt;&lt;br/&gt;&lt;small&gt;filter · mapToInt · average&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;" vertex="1" parent="c1">
-          <mxGeometry x="15" y="300" width="210" height="60" as="geometry"/>
+        <mxCell id="f06" value="&lt;b&gt;F06: Đếm câu &amp; độ dài TB&lt;/b&gt;&lt;br/&gt;&lt;small&gt;DichVuPhanTichCau · OptionalDouble&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#93C5FD;fontSize=12;" vertex="1" parent="c1">
+          <mxGeometry x="13" y="324" width="230" height="68" as="geometry"/>
         </mxCell>
-        <!-- Cluster 2 -->
-        <mxCell id="c2" value="2. Tầng Mạng &amp; Giao Thức" style="swimlane;startSize=30;fillColor=#F0FDF4;strokeColor=#22C55E;fontColor=#166534;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="310" y="160" width="240" height="420" as="geometry"/>
+
+        <mxCell id="c2" value="2. Tầng Mạng &amp; Giao Thức" style="swimlane;startSize=32;fillColor=#F0FDF4;strokeColor=#22C55E;fontColor=#166534;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="311" y="140" width="256" height="440" as="geometry"/>
         </mxCell>
-        <mxCell id="f01" value="&lt;b&gt;F01: Khởi động Server&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ServerSocket · ThreadPool&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;" vertex="1" parent="c2">
-          <mxGeometry x="15" y="45" width="210" height="60" as="geometry"/>
+        <mxCell id="f01" value="&lt;b&gt;F01: Khởi động máy chủ TCP&lt;/b&gt;&lt;br/&gt;&lt;small&gt;MayChuPhanTich · ServerSocket&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;fontSize=12;" vertex="1" parent="c2">
+          <mxGeometry x="13" y="48" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f02" value="&lt;b&gt;F02: Kết nối Client &amp; I/O&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Socket · BufferedReader · PrintWriter&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;" vertex="1" parent="c2">
-          <mxGeometry x="15" y="130" width="210" height="60" as="geometry"/>
+        <mxCell id="f02" value="&lt;b&gt;F02: Kết nối máy khách&lt;/b&gt;&lt;br/&gt;&lt;small&gt;MayKhachPhanTich · BoKetNoiMayKhach&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;fontSize=12;" vertex="1" parent="c2">
+          <mxGeometry x="13" y="140" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f07" value="&lt;b&gt;F07: Phục vụ đa khách&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Thread-per-connection&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;" vertex="1" parent="c2">
-          <mxGeometry x="15" y="215" width="210" height="60" as="geometry"/>
+        <mxCell id="f07" value="&lt;b&gt;F07: Phục vụ đa khách&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoXuLyMayKhach · ExecutorService&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;fontSize=12;" vertex="1" parent="c2">
+          <mxGeometry x="13" y="232" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f14" value="&lt;b&gt;F14: Giao thức lệnh văn bản&lt;/b&gt;&lt;br/&gt;&lt;small&gt;enum LenhClient · switch&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;" vertex="1" parent="c2">
-          <mxGeometry x="15" y="300" width="210" height="60" as="geometry"/>
+        <mxCell id="f14" value="&lt;b&gt;F14: Giao thức lệnh văn bản&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoPhanTichGiaoThuc · LenhMayKhach&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#86EFAC;fontSize=12;" vertex="1" parent="c2">
+          <mxGeometry x="13" y="324" width="230" height="68" as="geometry"/>
         </mxCell>
-        <!-- Cluster 3 -->
-        <mxCell id="c3" value="3. Tầng Đồng Thời &amp; Benchmark" style="swimlane;startSize=30;fillColor=#FEFCE8;strokeColor=#EAB308;fontColor=#854D0E;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="580" y="160" width="240" height="420" as="geometry"/>
+
+        <mxCell id="c3" value="3. Tầng Đồng Thời &amp; Đo Hiệu Năng" style="swimlane;startSize=32;fillColor=#FEFCE8;strokeColor=#EAB308;fontColor=#854D0E;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="592" y="140" width="256" height="440" as="geometry"/>
         </mxCell>
-        <mxCell id="f08" value="&lt;b&gt;F08: Đếm song song tệp&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Callable · Future · invokeAll&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;" vertex="1" parent="c3">
-          <mxGeometry x="15" y="45" width="210" height="60" as="geometry"/>
+        <mxCell id="f08" value="&lt;b&gt;F08: Đếm song song nhiều tệp&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoPhanTichSongSong · Callable · Future&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;fontSize=12;" vertex="1" parent="c3">
+          <mxGeometry x="13" y="48" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f08b" value="&lt;b&gt;Gộp an toàn đa luồng&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ConcurrentHashMap.merge&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;" vertex="1" parent="c3">
-          <mxGeometry x="15" y="130" width="210" height="60" as="geometry"/>
+        <mxCell id="f08b" value="&lt;b&gt;Gộp an toàn đa luồng&lt;/b&gt;&lt;br/&gt;&lt;small&gt;ConcurrentHashMap.merge&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;fontSize=12;" vertex="1" parent="c3">
+          <mxGeometry x="13" y="140" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f09" value="&lt;b&gt;F09: Đo thời gian chạy&lt;/b&gt;&lt;br/&gt;&lt;small&gt;System.nanoTime&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;" vertex="1" parent="c3">
-          <mxGeometry x="15" y="215" width="210" height="60" as="geometry"/>
+        <mxCell id="f09" value="&lt;b&gt;F09: Đo thời gian chạy&lt;/b&gt;&lt;br/&gt;&lt;small&gt;chayDoHieuNang · System.nanoTime&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;fontSize=12;" vertex="1" parent="c3">
+          <mxGeometry x="13" y="232" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f09b" value="&lt;b&gt;So sánh song song vs tuần tự&lt;/b&gt;&lt;br/&gt;&lt;small&gt;record BenchmarkResult&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;" vertex="1" parent="c3">
-          <mxGeometry x="15" y="300" width="210" height="60" as="geometry"/>
+        <mxCell id="f09b" value="&lt;b&gt;So sánh song song &amp; tuần tự&lt;/b&gt;&lt;br/&gt;&lt;small&gt;record KetQuaDoHieuNang&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#FDE047;fontSize=12;" vertex="1" parent="c3">
+          <mxGeometry x="13" y="324" width="230" height="68" as="geometry"/>
         </mxCell>
-        <!-- Cluster 4 -->
-        <mxCell id="c4" value="4. So Sánh &amp; Báo Cáo" style="swimlane;startSize=30;fillColor=#FAF5FF;strokeColor=#A855F7;fontColor=#6B21A8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="850" y="160" width="240" height="420" as="geometry"/>
+
+        <mxCell id="c4" value="4. So Sánh &amp; Lưu Trữ Báo Cáo" style="swimlane;startSize=32;fillColor=#FAF5FF;strokeColor=#A855F7;fontColor=#6B21A8;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="873" y="140" width="256" height="440" as="geometry"/>
         </mxCell>
-        <mxCell id="f10" value="&lt;b&gt;F10: Trả bảng kết quả Socket&lt;/b&gt;&lt;br/&gt;&lt;small&gt;PrintWriter auto-flush&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;" vertex="1" parent="c4">
-          <mxGeometry x="15" y="45" width="210" height="60" as="geometry"/>
+        <mxCell id="f10" value="&lt;b&gt;F10: Trả bảng thống kê Socket&lt;/b&gt;&lt;br/&gt;&lt;small&gt;PrintWriter UTF-8 · &amp;lt;&amp;lt;&amp;lt;END&amp;gt;&amp;gt;&amp;gt;&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;fontSize=12;" vertex="1" parent="c4">
+          <mxGeometry x="13" y="48" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f11" value="&lt;b&gt;F11: So sánh hai tệp&lt;/b&gt;&lt;br/&gt;&lt;small&gt;HashSet retainAll / removeAll&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;" vertex="1" parent="c4">
-          <mxGeometry x="15" y="130" width="210" height="60" as="geometry"/>
+        <mxCell id="f11" value="&lt;b&gt;F11: So sánh hai tệp&lt;/b&gt;&lt;br/&gt;&lt;small&gt;DichVuSoSanhTep · retainAll / removeAll&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;fontSize=12;" vertex="1" parent="c4">
+          <mxGeometry x="13" y="140" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f12" value="&lt;b&gt;F12: Xuất tệp CSV&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Files.write · try-with-resources&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;" vertex="1" parent="c4">
-          <mxGeometry x="15" y="215" width="210" height="60" as="geometry"/>
+        <mxCell id="f12" value="&lt;b&gt;F12: Xuất tệp CSV&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoXuatCsv · UTF-8 BOM · RFC 4180&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;fontSize=12;" vertex="1" parent="c4">
+          <mxGeometry x="13" y="232" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f13" value="&lt;b&gt;F13: Lưu &amp; nạp dữ liệu&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Serializable / ObjectStream&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;" vertex="1" parent="c4">
-          <mxGeometry x="15" y="300" width="210" height="60" as="geometry"/>
+        <mxCell id="f13" value="&lt;b&gt;F13: Lưu &amp; nạp trạng thái&lt;/b&gt;&lt;br/&gt;&lt;small&gt;DichVuLuuTruTrangThai · Serializable&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#D8B4FE;fontSize=12;" vertex="1" parent="c4">
+          <mxGeometry x="13" y="324" width="230" height="68" as="geometry"/>
         </mxCell>
-        <!-- Cluster 5 -->
-        <mxCell id="c5" value="5. Mở Rộng (Extensions)" style="swimlane;startSize=30;fillColor=#FDF2F8;strokeColor=#EC4899;fontColor=#9D174D;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="1120" y="160" width="240" height="420" as="geometry"/>
+
+        <mxCell id="c5" value="5. Chức Năng Mở Rộng" style="swimlane;startSize=32;fillColor=#FDF2F8;strokeColor=#EC4899;fontColor=#9D174D;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1154" y="140" width="256" height="440" as="geometry"/>
         </mxCell>
-        <mxCell id="f15" value="&lt;b&gt;F15*: Lọc từ dừng Stopwords&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Files.lines · Set&lt;String&gt;&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#F472B6;" vertex="1" parent="c5">
-          <mxGeometry x="15" y="45" width="210" height="60" as="geometry"/>
+        <mxCell id="f15" value="&lt;b&gt;F15*: Lọc từ dừng&lt;/b&gt;&lt;br/&gt;&lt;small&gt;BoLocTuDung · Files.lines · Predicate&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#F472B6;fontSize=12;" vertex="1" parent="c5">
+          <mxGeometry x="13" y="48" width="230" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="f16" value="&lt;b&gt;F16*: Thống kê Bigram&lt;/b&gt;&lt;br/&gt;&lt;small&gt;Cặp từ liền nhau · HashMap&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#F472B6;" vertex="1" parent="c5">
-          <mxGeometry x="15" y="130" width="210" height="60" as="geometry"/>
+        <mxCell id="f16" value="&lt;b&gt;F16*: Thống kê cặp từ liền nhau&lt;/b&gt;&lt;br/&gt;&lt;small&gt;DichVuCapTu · record ThongKeCapTu&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#F472B6;fontSize=12;" vertex="1" parent="c5">
+          <mxGeometry x="13" y="140" width="230" height="68" as="geometry"/>
         </mxCell>
-        <!-- Edges -->
+
         <mxCell id="e1" edge="1" source="title" target="c1" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#94A3B8;strokeWidth=2;endArrow=classic;">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>

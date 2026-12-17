@@ -1,83 +1,99 @@
-<mxfile host="Antigravity" modified="2026-11-19T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+<mxfile host="Antigravity" modified="2026-12-17T00:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
   <diagram id="diag_uml_class" name="SoDoLopUML">
-    <mxGraphModel dx="1450" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="950">
+    <mxGraphModel dx="1760" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1060">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <!-- ROW 1 -->
-        <mxCell id="c_srv" value="AnalysisServer&#xa;--&#xa;- port: int&#xa;- clientPool: ExecutorService&#xa;--&#xa;+ start(): void&#xa;+ stop(): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="40" y="40" width="240" height="130" as="geometry"/>
+
+        <!-- ROW 1: giaodien & mang (5 classes) -->
+        <mxCell id="c_mk" value="&lt;b&gt;MayKhachPhanTich&lt;/b&gt; (giaodien)&lt;hr/&gt;+ DIA_CHI_MAC_DINH: String&lt;br/&gt;+ CONG_MAC_DINH: int&lt;hr/&gt;+ main(args: String[]): void&lt;br/&gt;+ chayPhienLamViec(...): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="315" height="145" as="geometry"/>
         </mxCell>
-        <mxCell id="c_hdl" value="ClientHandler&#xa;--&#xa;- socket: Socket&#xa;- textAnalyzer: TextAnalyzer&#xa;--&#xa;+ run(): void&#xa;- processCommand(cmd: String): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="310" y="40" width="260" height="130" as="geometry"/>
+        <mxCell id="c_kn" value="&lt;b&gt;BoKetNoiMayKhach&lt;/b&gt; (giaodien)&lt;hr/&gt;- ketNoi: Socket&lt;br/&gt;- boDoc: BufferedReader&lt;br/&gt;- boGhi: PrintWriter&lt;hr/&gt;+ ketNoi(diaChi, cong): void&lt;br/&gt;+ guiLenh(lenh): String&lt;br/&gt;+ daKetNoi(): boolean&lt;br/&gt;+ close(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="30" width="315" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="c_cmd" value="&amp;laquo;enumeration&amp;raquo;&#xa;ClientCommand&#xa;--&#xa;PHAN_TICH&#xa;SO_SANH&#xa;BENCHMARK&#xa;THOAT&#xa;--&#xa;+ fromString(s: String): ClientCommand" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;" vertex="1" parent="1">
-          <mxGeometry x="600" y="40" width="220" height="150" as="geometry"/>
+        <mxCell id="c_mc" value="&lt;b&gt;MayChuPhanTich&lt;/b&gt; (mang)&lt;hr/&gt;- cong: int&lt;br/&gt;- mayChuSocket: ServerSocket&lt;br/&gt;- beLuongMayKhach: ExecutorService&lt;hr/&gt;+ khoiDong(): void&lt;br/&gt;+ dungLai(): void&lt;br/&gt;+ choKhoiDong(tg, donVi): boolean&lt;br/&gt;+ dangChay(): boolean" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#F0FDF4;strokeColor=#22C55E;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="30" width="315" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="c_par" value="ParallelBatchAnalyzer (F08)&#xa;--&#xa;- pool: ExecutorService&#xa;--&#xa;+ countMultipleFiles(files): Map&#xa;+ runBenchmark(files): BenchmarkResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="850" y="40" width="260" height="130" as="geometry"/>
+        <mxCell id="c_xl" value="&lt;b&gt;BoXuLyMayKhach&lt;/b&gt; (mang · Runnable)&lt;hr/&gt;+ DAU_HIEU_KET_THUC_PHAN_HOI&lt;br/&gt;- ketNoi: Socket&lt;br/&gt;- boPhanTichVanBan: BoPhanTichVanBan&lt;hr/&gt;+ run(): void&lt;br/&gt;+ guiPhanHoi(boGhi, phanHoi): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#F0FDF4;strokeColor=#22C55E;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="30" width="315" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="r_bm" value="&amp;laquo;record&amp;raquo; (F09)&#xa;BenchmarkResult&#xa;--&#xa;+ seqTimeMs: long&#xa;+ parTimeMs: long&#xa;+ speedup: double&#xa;--&#xa;+ isParallelFaster(): boolean" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="40" width="260" height="130" as="geometry"/>
+        <mxCell id="c_gt" value="&lt;b&gt;BoPhanTichGiaoThuc&lt;/b&gt; (mang)&lt;hr/&gt;+ TIN_HIEU_NGAT_KET_NOI: String&lt;hr/&gt;+ xuLyLenh(lenhTho, boPT): String&lt;br/&gt;+ xuLyLenh(lenhTho, boPT, boSS): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#F0FDF4;strokeColor=#22C55E;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="30" width="320" height="145" as="geometry"/>
         </mxCell>
 
-        <!-- ROW 2 -->
-        <mxCell id="c_ana" value="TextAnalyzer (Facade)&#xa;--&#xa;- wordService: WordFrequencyService&#xa;- sentenceService: SentenceAnalyzerService&#xa;- compareService: FileComparisonService&#xa;- bigramService: BigramService&#xa;--&#xa;+ analyze(path: Path, topN: int): FileStat&#xa;+ compare(p1: Path, p2: Path): ComparisonResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="40" y="220" width="300" height="170" as="geometry"/>
+        <!-- ROW 2: nghiepvu core (5 classes) -->
+        <mxCell id="c_ptvb" value="&lt;b&gt;BoPhanTichVanBan&lt;/b&gt; (nghiepvu · Facade)&lt;hr/&gt;- boTachTu: BoTachTu&lt;br/&gt;- dichVuTanSuatTu: DichVuTanSuatTu&lt;br/&gt;- dichVuPhanTichCau: DichVuPhanTichCau&lt;br/&gt;- dichVuSoSanhTep: DichVuSoSanhTep&lt;hr/&gt;+ phanTich(Path, topN, dungTuDung): ThongKeTep&lt;br/&gt;+ soSanhTep(Path, Path): KetQuaSoSanh&lt;br/&gt;+ phanTichCapTu(Path, topN): List&amp;lt;ThongKeCapTu&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEFCE8;strokeColor=#EAB308;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="235" width="340" height="180" as="geometry"/>
         </mxCell>
-        <mxCell id="c_wf" value="WordFrequencyService (F04, F05)&#xa;--&#xa;- stopFilter: StopWordFilter&#xa;--&#xa;+ countWords(lines): Map&lt;String,Integer&gt;&#xa;+ getTopN(counts, n): List&lt;WordStat&gt;&#xa;+ sortAlphabetical(counts): TreeMap" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="370" y="220" width="270" height="160" as="geometry"/>
+        <mxCell id="c_tt" value="&lt;b&gt;BoTachTu&lt;/b&gt; (nghiepvu · F03)&lt;hr/&gt;- BIEU_THUC_TU: Pattern&lt;hr/&gt;+ chuanHoaUnicode(vanBan): String&lt;br/&gt;+ tachTu(dong): Stream&amp;lt;String&amp;gt;&lt;br/&gt;+ tachTuTuTep(Path): List&amp;lt;String&amp;gt;&lt;br/&gt;+ tachTuTuTep(String): List&amp;lt;String&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEFCE8;strokeColor=#EAB308;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="235" width="305" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="c_sf" value="SentenceAnalyzerService (F06)&#xa;--&#xa;- sentenceRegex: Pattern&#xa;--&#xa;+ analyze(lines): SentenceStat&#xa;- calcAverage(IntStream): double" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="670" y="220" width="240" height="140" as="geometry"/>
+        <mxCell id="c_tst" value="&lt;b&gt;DichVuTanSuatTu&lt;/b&gt; (nghiepvu · F04, F05)&lt;hr/&gt;- boLocTuDung: BoLocTuDung&lt;hr/&gt;+ demTanSuatTu(Stream): Map&amp;lt;String,Integer&amp;gt;&lt;br/&gt;+ layTopN(Map, n): List&amp;lt;ThongKeTu&amp;gt;&lt;br/&gt;+ sapXepTheoBangChuCai(Map): Map" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEFCE8;strokeColor=#EAB308;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="735" y="235" width="315" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="c_comp" value="FileComparisonService (F11)&#xa;--&#xa;--&#xa;+ compare(m1, m2): ComparisonResult&#xa;+ getCommon(s1, s2): Set&lt;String&gt;&#xa;+ getUnique(s1, s2): Set&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="930" y="220" width="240" height="140" as="geometry"/>
+        <mxCell id="c_ptc" value="&lt;b&gt;DichVuPhanTichCau&lt;/b&gt; (nghiepvu · F06)&lt;hr/&gt;- BIEU_THUC_TACH_CAU: Pattern&lt;br/&gt;- boTachTu: BoTachTu&lt;hr/&gt;+ phanTichCau(List&amp;lt;String&amp;gt;): ThongKeCau&lt;br/&gt;+ phanTich(String): ThongKeCau" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEFCE8;strokeColor=#EAB308;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="235" width="300" height="165" as="geometry"/>
         </mxCell>
-        <mxCell id="c_bigr" value="BigramService (F16*)&#xa;--&#xa;- counts: Map&lt;String,Integer&gt;&#xa;--&#xa;+ extractBigrams(words): Map&#xa;+ getTopBigrams(n): List" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1">
-          <mxGeometry x="1190" y="220" width="220" height="140" as="geometry"/>
-        </mxCell>
-
-        <!-- ROW 3 -->
-        <mxCell id="c_stop" value="StopWordFilter (F15*)&#xa;--&#xa;- stopWords: Set&lt;String&gt;&#xa;--&#xa;+ loadFromFile(path: Path): void&#xa;+ isStopWord(w: String): boolean&#xa;+ filter(Stream): Stream&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1">
-          <mxGeometry x="40" y="420" width="250" height="150" as="geometry"/>
-        </mxCell>
-        <mxCell id="r_ws" value="&amp;laquo;record&amp;raquo;&#xa;WordStat&#xa;--&#xa;+ word: String&#xa;+ count: int" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
-          <mxGeometry x="320" y="420" width="210" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="r_ss" value="&amp;laquo;record&amp;raquo; (F06)&#xa;SentenceStat&#xa;--&#xa;+ sentenceCount: int&#xa;+ averageLength: double" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
-          <mxGeometry x="560" y="420" width="220" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="r_fs" value="&amp;laquo;record&amp;raquo; (DTO)&#xa;FileStat&#xa;--&#xa;+ fileName: String&#xa;+ totalWords: int&#xa;+ topWords: List&lt;WordStat&gt;&#xa;+ sentenceStat: SentenceStat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
-          <mxGeometry x="810" y="420" width="270" height="130" as="geometry"/>
-        </mxCell>
-        <mxCell id="r_comp" value="&amp;laquo;record&amp;raquo; (F11)&#xa;ComparisonResult&#xa;--&#xa;+ commonWords: Set&lt;String&gt;&#xa;+ uniqueWordsFile1: Set&lt;String&gt;&#xa;+ uniqueWordsFile2: Set&lt;String&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1">
-          <mxGeometry x="1110" y="420" width="280" height="130" as="geometry"/>
+        <mxCell id="c_sst" value="&lt;b&gt;DichVuSoSanhTep&lt;/b&gt; (nghiepvu · F11)&lt;hr/&gt;+ soSanh(Map, Map): KetQuaSoSanh&lt;br/&gt;+ layTuChung(Set, Set): Set&amp;lt;String&amp;gt;&lt;br/&gt;+ layTuRieng(Set, Set): Set&amp;lt;String&amp;gt;&lt;br/&gt;+ tinhDoTuongDong(Set, Set): double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEFCE8;strokeColor=#EAB308;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="235" width="320" height="165" as="geometry"/>
         </mxCell>
 
-        <!-- ROW 4 -->
-        <mxCell id="ex_cmd" value="&amp;laquo;exception&amp;raquo; (Ch6)&#xa;InvalidCommandException&#xa;--&#xa;- rawCommand: String&#xa;--&#xa;+ InvalidCommandException(msg)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
-          <mxGeometry x="40" y="600" width="250" height="120" as="geometry"/>
+        <!-- ROW 3: nghiepvu ext + dongthoi + luutru (5 classes) -->
+        <mxCell id="c_td" value="&lt;b&gt;BoLocTuDung&lt;/b&gt; (nghiepvu · F15*)&lt;hr/&gt;+ TU_DUNG_MAC_DINH: Set&amp;lt;String&amp;gt;&lt;br/&gt;- tapTuDung: Set&amp;lt;String&amp;gt;&lt;hr/&gt;+ napTuTep(Path): void&lt;br/&gt;+ laTuDung(tu): boolean&lt;br/&gt;+ loc(Stream): Stream&amp;lt;String&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FDF2F8;strokeColor=#EC4899;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="455" width="315" height="160" as="geometry"/>
         </mxCell>
-        <mxCell id="ex_fil" value="&amp;laquo;exception&amp;raquo; (Ch6)&#xa;FileProcessingException&#xa;--&#xa;- filePath: Path&#xa;--&#xa;+ FileProcessingException(msg, cause)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
-          <mxGeometry x="320" y="600" width="280" height="120" as="geometry"/>
+        <mxCell id="c_ct" value="&lt;b&gt;DichVuCapTu&lt;/b&gt; (nghiepvu · F16*)&lt;hr/&gt;- bangTanSuat: Map&amp;lt;String,Integer&amp;gt;&lt;hr/&gt;+ trichXuatCapTu(List): Map&lt;br/&gt;+ layTopCapTu(Map, n): List&amp;lt;ThongKeCapTu&amp;gt;&lt;br/&gt;+ layTopCapTu(n): List&amp;lt;ThongKeCapTu&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FDF2F8;strokeColor=#EC4899;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="455" width="315" height="160" as="geometry"/>
         </mxCell>
-        <mxCell id="c_csv" value="CsvExporter (F12)&#xa;--&#xa;- DELIMITER: String&#xa;--&#xa;+ exportToFile(stat, path): void" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="630" y="600" width="240" height="120" as="geometry"/>
+        <mxCell id="c_ss" value="&lt;b&gt;BoPhanTichSongSong&lt;/b&gt; (dongthoi · F08, F09)&lt;hr/&gt;- beLuong: ExecutorService&lt;br/&gt;- boPhanTichVanBan: BoPhanTichVanBan&lt;hr/&gt;+ demNhieuTep(List&amp;lt;Path&amp;gt;): Map&lt;br/&gt;+ chayDoHieuNang(List): KetQuaDoHieuNang&lt;br/&gt;+ tatBeLuong(): void · + close(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FFF7ED;strokeColor=#F97316;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="455" width="315" height="160" as="geometry"/>
         </mxCell>
-        <mxCell id="c_pers" value="StatePersistenceService (F13)&#xa;--&#xa;- storagePath: Path&#xa;--&#xa;+ saveState(data, path): void&#xa;+ loadState(path): Object" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
-          <mxGeometry x="900" y="600" width="280" height="120" as="geometry"/>
+        <mxCell id="c_csv" value="&lt;b&gt;BoXuatCsv&lt;/b&gt; (luutru · F12)&lt;hr/&gt;- KY_TU_BOM_UTF8: String&lt;hr/&gt;+ xuatThongKeTu(List, Path): void&lt;br/&gt;+ xuatThongKeTep(ThongKeTep, Path): void&lt;br/&gt;+ xuatRaTep(ThongKeTep, Path): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FAF5FF;strokeColor=#A855F7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="455" width="315" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_lt" value="&lt;b&gt;DichVuLuuTruTrangThai&lt;/b&gt; (luutru · F13)&lt;hr/&gt;+ luuTrangThai(duLieu, Path): void&lt;br/&gt;+ luuTrangThai(duLieu, String): void&lt;br/&gt;+ napTrangThai(Path): Object&lt;br/&gt;+ napTrangThai(String): Object" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FAF5FF;strokeColor=#A855F7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="455" width="320" height="160" as="geometry"/>
         </mxCell>
 
-        <!-- Edges -->
-        <mxCell id="e_sh" edge="1" source="c_srv" target="c_hdl" parent="1" style="strokeWidth=2;endArrow=diamond;startArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_ha" edge="1" source="c_hdl" target="c_ana" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_aw" edge="1" source="c_ana" target="c_wf" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_as" edge="1" source="c_ana" target="c_sf" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_ac" edge="1" source="c_ana" target="c_comp" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_ab" edge="1" source="c_ana" target="c_bigr" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_ws" edge="1" source="c_wf" target="c_stop" parent="1" style="strokeWidth=2;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="e_af" edge="1" source="c_ana" target="r_fs" parent="1" style="strokeWidth=2;endArrow=open;dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <!-- ROW 4: model records (5 records) -->
+        <mxCell id="r_tkt" value="&amp;laquo;record&amp;raquo; &lt;b&gt;ThongKeTu&lt;/b&gt; (model)&lt;hr/&gt;+ tu: String&lt;br/&gt;+ soLan: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="660" width="315" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_tkc" value="&amp;laquo;record&amp;raquo; &lt;b&gt;ThongKeCau&lt;/b&gt; (model)&lt;hr/&gt;+ soCau: int&lt;br/&gt;+ doDaiTrungBinh: double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="375" y="660" width="315" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_tktp" value="&amp;laquo;record&amp;raquo; &lt;b&gt;ThongKeTep&lt;/b&gt; (model)&lt;hr/&gt;+ tenTep: String&lt;br/&gt;+ tongSoTu: int&lt;br/&gt;+ tuPhoBienNhat: List&amp;lt;ThongKeTu&amp;gt;&lt;br/&gt;+ thongKeCau: ThongKeCau" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="660" width="315" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_kqss" value="&amp;laquo;record&amp;raquo; &lt;b&gt;KetQuaSoSanh&lt;/b&gt; (model)&lt;hr/&gt;+ tuChung, tuRiengTep1, tuRiengTep2: Set&lt;hr/&gt;+ tiLeTuongDong(): double&lt;br/&gt;+ phanTramTuongDong(): double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="660" width="315" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_kqhn" value="&amp;laquo;record&amp;raquo; &lt;b&gt;KetQuaDoHieuNang&lt;/b&gt; (model)&lt;hr/&gt;+ thoiGianTuanTuMs: long&lt;br/&gt;+ thoiGianSongSongMs: long&lt;br/&gt;+ heSoTangToc: double&lt;hr/&gt;+ laSongSongNhanhHon(): boolean" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="660" width="320" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- ROW 5: model remaining + ngoaile (4 types) -->
+        <mxCell id="r_tkct" value="&amp;laquo;record&amp;raquo; &lt;b&gt;ThongKeCapTu&lt;/b&gt; (model)&lt;hr/&gt;+ capTu: String&lt;br/&gt;+ soLan: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#E0E7FF;strokeColor=#6366F1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="855" width="330" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_lmk" value="&amp;laquo;enum&amp;raquo; &lt;b&gt;LenhMayKhach&lt;/b&gt; (model)&lt;hr/&gt;PHAN_TICH · SO_SANH · BENCHMARK · THOAT&lt;hr/&gt;+ tuChuoi(chuoiLenh): LenhMayKhach" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEF3C7;strokeColor=#F59E0B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="855" width="340" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex_xlt" value="&amp;laquo;ngoại lệ&amp;raquo; &lt;b&gt;NgoaiLeXuLyTep&lt;/b&gt; (ngoaile)&lt;hr/&gt;- duongDanTep: Path&lt;hr/&gt;+ layDuongDanTep(): Path" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="855" width="330" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex_lkh" value="&amp;laquo;ngoại lệ&amp;raquo; &lt;b&gt;NgoaiLeLenhKhongHopLe&lt;/b&gt; (ngoaile)&lt;hr/&gt;- lenhTho: String&lt;hr/&gt;+ layLenhTho(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="855" width="340" height="115" as="geometry"/>
+        </mxCell>
+
+        <!-- Key UML Edges -->
+        <mxCell id="e1" edge="1" source="c_mk" target="c_kn" parent="1" style="strokeWidth=1.8;strokeColor=#3B82F6;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" source="c_mc" target="c_xl" parent="1" style="strokeWidth=1.8;strokeColor=#16A34A;endArrow=diamond;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" source="c_xl" target="c_gt" parent="1" style="strokeWidth=1.8;strokeColor=#16A34A;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" source="c_ptvb" target="c_tt" parent="1" style="strokeWidth=1.5;strokeColor=#CA8A04;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" source="c_ptvb" target="c_td" parent="1" style="strokeWidth=1.5;strokeColor=#EC4899;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" source="c_ss" target="c_ptvb" parent="1" style="strokeWidth=1.5;strokeColor=#F97316;endArrow=classic;"><mxGeometry relative="1" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
