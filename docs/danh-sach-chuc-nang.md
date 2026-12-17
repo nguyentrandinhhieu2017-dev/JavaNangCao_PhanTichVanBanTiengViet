@@ -33,9 +33,9 @@
 | **F01** | **Khởi động máy chủ TCP đa luồng** | Phần lõi — tầng mạng | Cổng đã bị chiếm → BindException; số luồng bể = 0 | `ServerSocket` (Ch5), `ExecutorService` / `Executors.newFixedThreadPool` (Ch4), try-with-resources (Ch6) | F03, F04, F05, F06 | A |
 | **F02** | **Khách kết nối và gửi đường dẫn tệp / văn bản** | Phần lõi — tầng mạng | Tệp không tồn tại; đường dẫn rỗng; mã hoá không phải UTF-8 | `Socket`, `BufferedReader`, `PrintWriter` (Ch5), custom exception (Ch6) | F01 | B |
 | **F07** | **Phục vụ nhiều khách đồng thời (thread-per-connection)** | Phần lõi — tầng mạng | 0 khách; 1 khách chậm không ảnh hưởng khách khác; khách ngắt kết nối đột ngột | `ExecutorService` + `submit(Runnable)` (Ch4), `ServerSocket.accept` loop (Ch5), `synchronized` hoặc concurrent structures (Ch4) | F01, F02 | A |
-| **F14** | **Giao thức lệnh văn bản (PHAN_TICH, SO_SANH, THOAT)** | Phần lõi — tầng mạng | Lệnh không hợp lệ; thiếu tham số; lệnh viết hoa/thường lẫn lộn | `switch` expression (Ch6), custom exception (Ch6), `enum LenhClient` (Ch6) | F02, F07 | A |
+| **F14** | **Giao thức lệnh văn bản (PHAN_TICH, SO_SANH, BENCHMARK, THOAT)** | Phần lõi — tầng mạng | Lệnh không hợp lệ; thiếu tham số; lệnh viết hoa/thường lẫn lộn | `switch` expression (Ch6), ngoại lệ `NgoaiLeLenhKhongHopLe` (Ch6), `enum LenhMayKhach` (Ch6) | F02, F07 | A |
 | **F08** | **Đếm song song nhiều tệp bằng bể luồng và gộp kết quả** | Phải làm | 1 tệp; tệp rỗng lẫn tệp lớn trong cùng batch; kết quả gộp phải chính xác khi nhiều luồng merge đồng thời | `ExecutorService` + `invokeAll` / `Future<Map>` (Ch4), `ConcurrentHashMap.merge` (Ch3, Ch4), `Callable<Map<String,Integer>>` (Ch4) | F03, F04 | A |
-| **F09** | **Đo và so sánh thời gian: song song vs tuần tự** | Phải làm | Tệp quá nhỏ → thời gian song song có thể lớn hơn; đơn vị ms | `System.nanoTime`, `ExecutorService` (Ch4), record `BenchmarkResult(long seq, long par)` (Ch6) | F08 | B |
+| **F09** | **Đo và so sánh thời gian: song song và tuần tự** | Phải làm | Tệp quá nhỏ → thời gian song song có thể lớn hơn; đơn vị ms | `System.nanoTime`, `ExecutorService` (Ch4), record `KetQuaDoHieuNang(long thoiGianTuanTuMs, long thoiGianSongSongMs, double heSoTangToc)` (Ch6) | F08 | B |
 | **F10** | **Trả bảng thống kê cho máy khách qua socket** | Phải làm | Kết nối mất giữa chừng; bảng lớn vượt buffer | `PrintWriter` auto-flush (Ch5), `Serializable` hoặc text protocol (Ch5), try-with-resources (Ch6) | F05, F06, F07 | B |
 | **F11** | **So sánh hai tệp: từ chung và từ riêng** | Phải làm | Hai tệp giống hệt nhau (giao = cả hai, hiệu = rỗng); một tệp rỗng; tệp có từ dừng làm nhiễu | `HashSet` + `retainAll` (giao) + `removeAll` (hiệu) (Ch3), `Set<String>` (Ch3), Streams `filter` (Ch2) | F04 | B |
 | **F12** | **Xuất kết quả thống kê ra tệp CSV** | Phải làm | Thư mục đích không tồn tại; ký tự phẩy trong từ → cần thoát; tệp đã tồn tại thì ghi đè hay nối thêm | `Files.write` / `BufferedWriter` trong try-with-resources (Ch6), `String.join` hoặc `Collectors.joining` (Ch2) | F05, F06 | B |
@@ -66,9 +66,9 @@
 | `Collectors.groupingBy` + `counting` | Ch2 (Collectors) | Nhóm và đếm thay thế HashMap thủ công |
 | `Comparator.reverseOrder` / `comparingByValue` | Ch3 (Comparator) | Sắp xếp Map.Entry theo tần suất giảm dần |
 | `Optional` | Ch6 (Optional) | Xử lý kết quả tìm kiếm hoặc tính toán có thể rỗng |
-| `record` | Ch6 (record) | Mô hình dữ liệu `WordStat`, `FileStat`, `BenchmarkResult` |
-| `enum LenhClient` | Ch6 (enum) | Các lệnh giao thức (PHAN_TICH, SO_SANH, THOAT) |
-| custom exception | Ch6 (ngoại lệ riêng) | `FileNotFoundException`, `InvalidCommandException` |
+| `record` | Ch6 (record) | Mô hình dữ liệu `ThongKeTu`, `ThongKeCau`, `ThongKeTep`, `KetQuaSoSanh`, `KetQuaDoHieuNang`, `ThongKeCapTu` |
+| `enum LenhMayKhach` | Ch6 (enum) | Các lệnh giao thức (`PHAN_TICH`, `SO_SANH`, `BENCHMARK`, `THOAT`) |
+| Ngoại lệ tự định nghĩa | Ch6 (ngoại lệ riêng) | `NgoaiLeXuLyTep`, `NgoaiLeLenhKhongHopLe` |
 | `switch` expression | Ch6 (switch expression) | Phân tích lệnh của máy khách |
 | `var` | Ch6 (var) | Viết ngắn gọn biến cục bộ kiểu dài |
 | Lambda / method reference | Ch2 (Lambda) | Rút gọn Comparator, Predicate, Function |
@@ -99,7 +99,7 @@ F01 (Server khởi động) ◄── phụ thuộc F03,F04,F05,F06             
 ══ Phải làm ════════════════════════════════════════════════════════════════╣
                                                                            ║
 F08 (Song song nhiều tệp: Callable+Future+ConcurrentHashMap) ◄─ F03,F04  ║
- └─► F09 (Đo thời gian benchmark: record BenchmarkResult)                 ║
+ └─► F09 (Đo thời gian benchmark: record KetQuaDoHieuNang)                ║
 F10 (Trả kết quả qua socket) ◄─────────────────── F05, F06, F07          ║
 F12 (Xuất CSV) ◄────────────────────────────────── F05, F06              ║
  └─► F13 (Lưu/nạp dữ liệu Serializable/CSV)                              ║
